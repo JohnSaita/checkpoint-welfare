@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check Point Welfare</title>
+<meta name="theme-color" content="#0b5d63">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--mute:light-dark(#5b6470,#9aa7ad);--rule:light-dark(#e1e5e8,#24343a);--panel:light-dark(#f4f7f8,#132024);--teal:light-dark(#0b5d63,#5cc2c9);--tealbg:light-dark(#0b5d63,#0f3d41);--red:light-dark(#b3261e,#ff8a80);--redbg:light-dark(#fdecea,#3a1a18);--okbg:light-dark(#e3f1f1,#123236)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.5vw,46px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+a{color:var(--teal)}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:var(--bg);font-weight:600;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+button.ghost{background:transparent;color:var(--teal)}
+button.small{min-height:36px;padding:0 12px;font-size:14px}
+button.danger{border-color:var(--red);color:var(--red);background:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input,select{min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+header{background:var(--tealbg);color:#fff;padding:14px max(16px,4vw);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+header .brand{font-family:"Libre Caslon Text",Georgia,serif;font-size:22px;margin-right:auto}
+header .who{font-size:14px;opacity:.9}
+header button{background:transparent;border-color:rgba(255,255,255,.6);color:#fff;min-height:36px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(16px,4vw);border-bottom:1px solid var(--rule)}
+nav a{flex:none;padding:14px 12px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+nav a.on{color:var(--teal);border-bottom-color:var(--teal)}
+main{max-width:1180px;margin:0 auto;padding:clamp(20px,3vw,40px) max(16px,4vw) 64px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.two{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.fig{border-top:2px solid var(--ink);padding-top:10px}
+.fig .n{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(24px,2.8vw,34px);line-height:1.1}
+.fig .l{font-size:14px;color:var(--mute)}
+.fig.alert{border-top-color:var(--red)}.fig.alert .n{color:var(--red)}
+.fig.good{border-top-color:var(--teal)}.fig.good .n{color:var(--teal)}
+.hero{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:end;margin-bottom:28px}
+.big{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(40px,7vw,72px);line-height:1}
+.big.owe{color:var(--red)}.big.ok{color:var(--teal)}
+.bar{height:12px;background:var(--panel);border-radius:6px;overflow:hidden;border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--teal)}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
+.row .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--ink);padding:8px 10px 6px}
+td{border-bottom:1px solid var(--rule);padding:10px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--panel)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.pill.paid{background:var(--okbg);color:var(--teal)}.pill.owe{background:var(--redbg);color:var(--red)}.pill.part{background:var(--panel);color:var(--ink);border:1px solid var(--rule)}.pill.rev{background:var(--panel);color:var(--mute);text-decoration:line-through}
+.section{margin-top:40px}
+.bar-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:36px;padding:0 14px;border-radius:99px;background:transparent;color:var(--ink);border:1px solid var(--rule);font-weight:500;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{border:1px solid var(--rule);border-radius:12px;padding:20px;background:var(--bg)}
+.note{font-size:13px;color:var(--mute)}
+.err{color:var(--red);font-size:14px;margin-top:6px;min-height:1em}
+.results{border:1px solid var(--rule);border-radius:8px;margin-top:4px;max-height:260px;overflow:auto}
+.results button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--rule);border-radius:0;font-weight:400}
+.results button:hover,.results button:focus{background:var(--panel)}
+.login{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.open{display:flex}
+.modal .card{max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.wa{background:light-dark(#e7f7ee,#12301f);border-radius:12px;padding:14px 16px;white-space:pre-wrap;font-size:15px;margin:12px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px;font-size:15px;display:none;z-index:10;max-width:90vw}
+.preview{background:var(--panel);border-radius:10px;padding:14px 16px;font-size:15px;margin-top:16px}
+.check{display:flex;gap:8px;align-items:center;font-weight:400}.check input{width:auto;min-height:0}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="app"><header><span class="brand">Check Point Welfare</span></header><main><p>Loading…</p></main></div>
+<div class="modal" id="modal"><div class="card" id="mbody"></div></div>
+<div class="toast" id="toast"></div>
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script>
+{
+const C=window.CPW_CONFIG||{};
+const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const DOMAIN='@members.checkpointwelfare.local';
+const RN={superadmin:'Super admin',admin:'Admin',treasurer:'Treasurer',secretary:'Secretary'};
+const fmt=n=>'KES '+Math.round(+n||0).toLocaleString('en-KE');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const pad=n=>String(n).padStart(2,'0');
+const localISO=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>localISO(new Date());
+const parseD=s=>{const [y,m,d]=s.slice(0,10).split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parseD(s);d.setDate(d.getDate()+n);return localISO(d)};
+const niceD=s=>s?parseD(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+const niceT=s=>s?new Date(s).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const intl=p=>{let d=String(p||'').replace(/\D/g,'');if(/^0[17]\d{8}$/.test(d))return'254'+d.slice(1);if(/^[17]\d{8}$/.test(d))return'254'+d;if(/^254[17]\d{8}$/.test(d))return d;return null};
+const local=p=>{const i=intl(p);return i?'0'+i.slice(3,6)+' '+i.slice(6,9)+' '+i.slice(9):''};
+const title=s=>String(s||'').toLowerCase().replace(/(^|[\s(\/.-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+const roleName=r=>r&&r.length?r.map(x=>RN[x]||x).join(', '):'Member';
+const randPin=()=>{let p;do{p=String(1000+Math.floor(Math.random()*9000)).padStart(4,'0')}while(/^(\d)\1+$/.test(p));return p};
+
+let ME=null,MEROW=null,CACHE={};
+const isOfficial=()=>MEROW&&MEROW.roles.some(r=>RN[r]);
+const isAdmin=()=>MEROW&&MEROW.roles.some(r=>r==='admin'||r==='superadmin');
+const isSuper=()=>MEROW&&MEROW.roles.includes('superadmin');
+
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',3500)}
+function modal(html){const m=document.getElementById('modal');document.getElementById('mbody').innerHTML=html;m.classList.add('open');const f=m.querySelector('input,button');f&&f.focus()}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+const errText=e=>(e&&(e.message||e.error_description))||'Something went wrong. Check your connection and try again.';
+async function rpc(name,args){const {data,error}=await sb.rpc(name,args);if(error)throw error;return data}
+async function q(p){const {data,error}=await p;if(error)throw error;return data}
+
+async function loadMe(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){ME=null;MEROW=null;return}
+  ME=session.user;
+  const m=await q(sb.from('members').select('id').eq('user_id',ME.id).maybeSingle());
+  if(!m){await sb.auth.signOut();ME=null;return}
+  MEROW=(await q(sb.from('member_balances').select('*').eq('id',m.id)))[0];
+}
+async function loadAll(force){
+  if(!force&&CACHE.members)return;
+  const [members,events]=await Promise.all([
+    q(sb.from('member_balances').select('*').order('full_name')),
+    q(sb.from('event_summary').select('*').order('id'))]);
+  CACHE={members,events};
+}
+const memById=id=>(CACHE.members||[]).find(m=>m.id===id);
+function search(qs,limit){qs=qs.trim().toLowerCase();if(!qs)return[];const qd=qs.replace(/\D/g,'');return(CACHE.members||[]).filter(m=>m.full_name.toLowerCase().includes(qs)||(m.aliases||[]).some(a=>a.toLowerCase().includes(qs))||(qd.length>=3&&(m.phone||'').includes(qd.replace(/^0/,'')))).slice(0,limit||8)}
+function status(paid,due,waived){if(waived)return'<span class="pill part">Waived</span>';if(+paid>=+due)return'<span class="pill paid">Paid</span>';if(+paid>0)return'<span class="pill part">Part paid</span>';return'<span class="pill owe">Not paid</span>'}
+
+// ---------- views ----------
+function viewLogin(){
+  return `<header><span class="brand">Check Point Welfare</span></header><main><div class="login">
+  <div><h1>Your contributions, on your phone</h1><p>Log in with your phone number and the PIN the treasurer or secretary sent you on WhatsApp.</p></div>
+  <form id="lf" class="card" autocomplete="on"><label for="lphone">Phone number</label><input id="lphone" inputmode="tel" autocomplete="username" placeholder="0712 345 678">
+  <label for="lpin">PIN</label><input id="lpin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="4 to 6 digits">
+  <div class="err" id="lerr"></div><button type="submit" style="width:100%;margin-top:6px">Log in</button>
+  <p class="note">Forgot your PIN? Ask the treasurer or secretary. They will send a new one to your WhatsApp.</p></form></div></main>`;
+}
+function shell(active,body){
+  const tabs=isOfficial()?[['dashboard','Dashboard'],['members','Members'],['record','Record payment'],['contributions','Contributions'],['audit','Audit log']].concat(isAdmin()?[['roles','Officials']]:[]).concat([['mine','My record']]):[];
+  return `<header><span class="brand">Check Point Welfare</span><span class="who">${esc(title(MEROW.full_name))} · ${esc(roleName(MEROW.roles))}</span><button class="small" id="pinbtn">Change PIN</button><button class="small" id="logout">Log out</button></header>
+  ${tabs.length?`<nav>${tabs.map(([h,t])=>`<a href="#${h}" class="${h===active?'on':''}">${t}</a>`).join('')}</nav>`:''}<main>${body}</main>`;
+}
+async function memberRecord(m,official){
+  const [ev,pays]=await Promise.all([
+    q(sb.from('member_event_status').select('*').eq('member_id',m.id).order('event_id',{ascending:false})),
+    q(sb.from('payments').select('*,allocations(event_id,amount)').eq('member_id',m.id).order('recorded_at',{ascending:false}))]);
+  const evT={};ev.forEach(e=>evT[e.event_id]=e.title);
+  const bal=+m.balance,owe=bal>0;
+  const canPin=official&&(()=>{const r=m.roles||[];if(r.includes('superadmin'))return m.id===MEROW.id;if(r.includes('admin'))return isSuper();if(r.includes('treasurer')||r.includes('secretary'))return isAdmin();return true})();
+  return `<div class="hero"><div><p class="note" style="margin:0">${official?'Register no. '+esc(m.reg_no)+' · '+(m.phone?esc(local(m.phone)):'no phone yet')+((m.aliases||[]).length?' · also known as '+esc(m.aliases.join(', ')):'')+(m.roles.length?' · '+esc(roleName(m.roles)):''):'My record'}</p><h1>${esc(title(m.full_name))}</h1>
+  <div class="big ${owe?'owe':'ok'}">${owe?fmt(bal):'Fully paid'}</div><p style="margin:.3em 0 0">${owe?'still to pay':bal<0?'with '+fmt(-bal)+' credit for the next contribution':'Thank you. Nothing is owed.'}</p></div>
+  <div><div class="grid"><div class="fig"><div class="n">${fmt(m.expected)}</div><div class="l">Expected so far</div></div><div class="fig good"><div class="n">${fmt(m.paid)}</div><div class="l">Paid</div></div></div>
+  <p style="margin:18px 0 6px;font-size:14px">${m.n_paid} of ${m.n_due} contributions paid in full</p><div class="bar"><i style="width:${m.n_due?m.n_paid/m.n_due*100:0}%"></i></div></div></div>
+  ${official?`<div class="tools"><button data-recfor="${m.id}">Record payment</button>${canPin?`<button class="ghost" data-pin="${m.id}">${m.has_login?'Reset PIN':'Create login'}</button>`:''}<button class="ghost" data-edit="${m.id}">Edit details</button></div>`:''}
+  <div class="section"><h2>Contributions</h2><div class="scroll"><table class="stack"><thead><tr><th>Member supported</th><th class="num">Due</th><th class="num">Paid</th><th>Status</th>${official?'<th></th>':''}</tr></thead><tbody>
+  ${ev.map(e=>`<tr><td>${esc(title(e.title))}${e.event_status==='open'?' <span class="note">(open)</span>':''}</td><td class="num">${fmt(e.waived?0:e.amount_due)}</td><td class="num">${fmt(e.paid)}</td><td>${status(e.paid,e.amount_due,e.waived)}</td>${official?`<td><button class="ghost small" data-waive="${m.id}:${e.event_id}:${e.waived?0:1}">${e.waived?'Remove waiver':'Waive'}</button></td>`:''}</tr>`).join('')}</tbody></table></div></div>
+  <div class="section"><h2>Payments</h2><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th class="num">Amount</th><th>Method</th><th>Paid towards</th><th>Status</th>${official?'<th></th>':''}</tr></thead><tbody>
+  ${pays.length?pays.map(p=>`<tr><td>${p.paid_on?niceD(p.paid_on):'Paper register'}</td><td class="num">${fmt(p.amount)}</td><td>${esc(p.method)}${p.mpesa_code?' · '+esc(p.mpesa_code):''}</td><td>${p.allocations.map(a=>esc(title(evT[a.event_id]||''))+(p.allocations.length>1||+a.amount!==+p.amount?' ('+fmt(a.amount)+')':'')).join(', ')||'Credit'}</td><td>${p.reversed?'<span class="pill rev">Reversed</span> <span class="note">'+esc(p.reversal_reason)+'</span>':'<span class="pill paid">Recorded</span>'}</td>${official?`<td>${p.reversed?'':`<button class="danger small" data-rev="${p.id}" data-revtxt="${esc(title(m.full_name)+': '+fmt(p.amount)+(p.mpesa_code?' ('+p.mpesa_code+')':''))}">Reverse</button>`}</td>`:''}</tr>`).join(''):`<tr><td colspan="6">No payments yet.</td></tr>`}</tbody></table></div></div>`;
+}
+async function viewMine(){
+  const how=`<div class="section card"><h3>How to pay</h3><p style="margin:0">Send your contribution by M-Pesa as agreed by the group. The treasurer records it with the M-Pesa code, and it shows here once recorded.</p></div>`;
+  return shell('mine',await memberRecord(MEROW,false)+how);
+}
+async function viewDashboard(){
+  await loadAll();
+  const ms=CACHE.members,ev=CACHE.events;let collected=0,outstanding=0,full=0,credit=0;
+  ms.forEach(m=>{collected+=+m.paid;if(+m.balance>0)outstanding+=+m.balance;else full++;if(+m.balance<0)credit-=+m.balance});
+  const o=ev.filter(e=>e.status==='open').pop();
+  const recent=await q(sb.from('audit_log').select('*').order('id',{ascending:false}).limit(8));
+  return shell('dashboard',`<h1>${full} of ${ms.length} members are fully paid</h1>
+  <div class="grid" style="margin:24px 0 40px"><div class="fig good"><div class="n">${fmt(collected)}</div><div class="l">Collected, all contributions</div></div><div class="fig alert"><div class="n">${fmt(outstanding)}</div><div class="l">Still owed by ${ms.length-full} members</div></div>
+  ${o?`<div class="fig"><div class="n">${o.target>0?Math.round(o.collected/o.target*100):0}%</div><div class="l">Open: ${esc(title(o.title))}, ${o.n_paid} of ${o.n_members} paid</div></div>`:''}<div class="fig"><div class="n">${fmt(credit)}</div><div class="l">Members' credit (overpaid)</div></div></div>
+  <div class="two"><div><h2>Collection per contribution</h2><p class="note">Share of the expected amount collected, oldest at the top.</p><div class="rows">${ev.map(x=>`<div class="row"><span class="t">${esc(title(x.title))}</span><div class="bar"><i style="width:${x.target>0?x.collected/x.target*100:0}%"></i></div><span class="note">${x.target>0?Math.round(x.collected/x.target*100):0}%</span></div>`).join('')}</div></div>
+  <div><h2>Recent activity</h2><div class="scroll"><table><tbody>${recent.map(a=>`<tr><td><b>${esc(a.action)}</b><br><span class="note">${esc(niceT(a.at))} · ${esc(a.actor_name)}</span><br>${esc(a.detail)}</td></tr>`).join('')}</tbody></table></div><p><a href="#audit">Full audit log</a></p></div></div>`);
+}
+let mf='all',mq='';
+async function viewMembers(){
+  await loadAll();
+  let list=CACHE.members;
+  if(mq){const s=new Set(search(mq,999));list=list.filter(m=>s.has(m))}
+  if(mf==='owe')list=list.filter(m=>+m.balance>0);if(mf==='full')list=list.filter(m=>+m.balance<=0);if(mf==='nologin')list=list.filter(m=>!m.has_login);
+  return shell('members',`<div class="bar-head"><h1 style="margin:0">Members</h1><div class="tools"><button class="ghost" id="addm">Add member</button><button class="ghost" id="csv">Copy register as CSV</button></div></div>
+  <div class="tools" style="margin-bottom:16px"><input id="mq" placeholder="Search name, nickname or phone" value="${esc(mq)}" style="max-width:340px">
+  ${[['all','All'],['owe','Owing'],['full','Fully paid'],['nologin','No login yet']].map(([k,t])=>`<button class="chip ${mf===k?'on':''}" data-mf="${k}">${t}</button>`).join('')}<span class="note">${list.length} shown</span></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>No.</th><th>Name</th><th>Phone</th><th class="num">Paid</th><th class="num">Balance</th><th>Status</th></tr></thead><tbody>
+  ${list.map(m=>`<tr class="click" data-open="${m.id}" tabindex="0"><td>${esc(m.reg_no)}</td><td>${esc(title(m.full_name))}${(m.aliases||[]).length?' <span class="note">('+esc(m.aliases.join(', '))+')</span>':''}${m.roles.length?' <span class="pill part">'+esc(roleName(m.roles))+'</span>':''}</td><td>${m.phone?esc(local(m.phone)):'<span class="note">none</span>'}</td><td class="num">${fmt(m.paid)}</td><td class="num">${fmt(m.balance)}</td><td>${+m.balance>0?'<span class="pill owe">Owing</span>':'<span class="pill paid">Fully paid</span>'}</td></tr>`).join('')}</tbody></table></div>`);
+}
+async function viewMember(id){await loadAll();const m=memById(id);if(!m)return viewMembers();return shell('members',`<p><a href="#members">All members</a></p>`+await memberRecord(m,true))}
+let recFor=null;
+async function viewRecord(){
+  await loadAll();const m=recFor?memById(recFor):null;
+  const todays=await q(sb.from('payments').select('member_id,amount,mpesa_code,method,reversed').gte('recorded_at',parseD(today()).toISOString()).order('id',{ascending:false}).limit(15));
+  return shell('record',`<div class="two"><div><h1>Record a payment</h1><p>Find the member, enter the M-Pesa details, and check the preview before saving.</p>
+  <form id="rf" class="card" autocomplete="off">
+  <label for="rq">Member</label>${m?`<div class="tools"><b>${esc(title(m.full_name))}</b> <span class="note">${esc(local(m.phone))}</span><button type="button" class="ghost small" id="rclear">Change</button></div>`:`<input id="rq" placeholder="Type a name, nickname or phone"><div id="rres"></div>`}
+  <label for="ramt">Amount (KES)</label><input id="ramt" type="number" min="1" step="1" value="500">
+  <label for="rdate">Date paid</label><input id="rdate" type="date" value="${today()}" max="${today()}">
+  <label for="rmeth">Method</label><select id="rmeth"><option>M-Pesa</option><option>Cash</option><option>Bank</option></select>
+  <label for="rcode">M-Pesa code or receipt number</label><input id="rcode" placeholder="For example TL4H7Q2XKP" maxlength="20" style="text-transform:uppercase">
+  <label for="rev">Pay towards</label><select id="rev"><option value="">Oldest unpaid contributions first</option>${CACHE.events.slice().reverse().map(e=>`<option value="${e.id}">${esc(title(e.title))}</option>`).join('')}</select>
+  <div class="preview" id="rprev">${m?`<b>${esc(title(m.full_name))}</b> currently owes ${fmt(Math.max(0,m.balance))}${+m.balance<0?' (credit '+fmt(-m.balance)+')':''}.`:'Choose a member to see their balance.'}</div><div class="err" id="rerr"></div>
+  <button type="submit" style="margin-top:8px">Save payment</button></form></div>
+  <div><h2>Recorded today</h2><div class="scroll"><table class="stack"><thead><tr><th>Member</th><th class="num">Amount</th><th>Code</th></tr></thead><tbody>${todays.map(p=>`<tr><td>${esc(title((memById(p.member_id)||{}).full_name))}</td><td class="num">${fmt(p.amount)}</td><td>${esc(p.mpesa_code||p.method)}${p.reversed?' <span class="pill rev">Reversed</span>':''}</td></tr>`).join('')||'<tr><td colspan="3">Nothing yet today.</td></tr>'}</tbody></table></div>
+  <p class="note">Each payment is saved once and never edited. A mistake is fixed with a reversal and a reason, and both stay in the audit log.</p></div></div>`);
+}
+let openEv=null;
+async function viewContributions(){
+  await loadAll();
+  if(openEv){const e=CACHE.events.find(x=>x.id===openEv);
+    const st=await q(sb.from('member_event_status').select('member_id,amount_due,paid,waived').eq('event_id',openEv));
+    const un=st.filter(s=>!s.waived&&+s.paid<+s.amount_due).map(s=>({m:memById(s.member_id),owe:s.amount_due-s.paid})).filter(x=>x.m).sort((a,b)=>a.m.full_name.localeCompare(b.m.full_name));
+    CACHE.unpaid=un;
+    return shell('contributions',`<p><a href="#contributions" id="evback">All contributions</a></p><h1>${esc(title(e.title))}</h1><p>${e.opened_on?'Opened '+niceD(e.opened_on)+', ':''}${e.due_on?'due '+niceD(e.due_on)+', ':''}${fmt(e.amount)} per member. ${e.status==='open'?`<button class="ghost small" data-evstat="${e.id}:closed">Close contribution</button>`:`Closed. <button class="ghost small" data-evstat="${e.id}:open">Reopen</button>`}</p>
+    <div class="bar-head"><h2 style="margin:0">${un.length} members have not paid in full</h2><button class="ghost" id="copyun">Copy list for the WhatsApp group</button></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Phone</th><th class="num">Owes</th><th></th></tr></thead><tbody>${un.map(x=>`<tr><td>${esc(title(x.m.full_name))}</td><td>${x.m.phone?esc(local(x.m.phone)):'<span class="note">none</span>'}</td><td class="num">${fmt(x.owe)}</td><td>${x.m.phone?`<button class="ghost small" data-remind="${x.m.id}">Remind on WhatsApp</button>`:''}</td></tr>`).join('')}</tbody></table></div>`)}
+  return shell('contributions',`<div class="bar-head"><h1 style="margin:0">Contributions</h1><button id="newev">Start new contribution</button></div><p>Each contribution supports one member. Starting one adds the amount to every active member's record.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Member supported</th><th class="num">Collected</th><th>Progress</th><th>Status</th></tr></thead><tbody>
+  ${CACHE.events.slice().reverse().map(e=>`<tr class="click" data-ev="${e.id}" tabindex="0"><td>${esc(title(e.title))}</td><td class="num">${fmt(e.collected)} of ${fmt(e.target)}</td><td><div class="bar" style="min-width:90px"><i style="width:${e.target>0?e.collected/e.target*100:0}%"></i></div></td><td>${e.status==='open'?'<span class="pill owe">Open</span>':'<span class="pill part">Closed</span>'}</td></tr>`).join('')}</tbody></table></div>`);
+}
+let aq='';
+async function viewAudit(){
+  let p=sb.from('audit_log').select('*').order('id',{ascending:false}).limit(300);
+  if(aq)p=p.or(`action.ilike.%${aq.replace(/[%,()]/g,'')}%,detail.ilike.%${aq.replace(/[%,()]/g,'')}%,actor_name.ilike.%${aq.replace(/[%,()]/g,'')}%`);
+  const list=await q(p);
+  return shell('audit',`<h1>Audit log</h1><p>Every change, who made it and when. Nobody can edit or delete these entries.</p><input id="aq" placeholder="Search the log" value="${esc(aq)}" style="max-width:340px;margin-bottom:16px">
+  <div class="scroll"><table class="stack"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Details</th></tr></thead><tbody>${list.map(a=>`<tr><td style="white-space:nowrap">${esc(niceT(a.at))}</td><td>${esc(a.actor_name)}</td><td>${esc(a.action)}</td><td>${esc(a.detail)}</td></tr>`).join('')}</tbody></table></div>`);
+}
+let roSel=null;
+async function viewRoles(){
+  await loadAll(true);
+  const off=CACHE.members.filter(m=>m.roles.length);
+  const canRemove=(m,r)=>r!=='superadmin'&&m.id!==MEROW.id&&(r==='admin'?isSuper():isAdmin());
+  return shell('roles',`<h1>Officials</h1><p>${isSuper()?'As super admin you can make anyone an admin, treasurer or secretary.':'Admins name treasurers and secretaries. Only the super admin can add or remove admins.'} Officials see every member's record and record payments.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Phone</th><th>Roles</th><th>Login</th></tr></thead><tbody>${off.map(m=>`<tr><td>${esc(title(m.full_name))}</td><td>${esc(local(m.phone))}</td><td>${m.roles.map(r=>`<span class="pill part">${esc(RN[r])}</span>${canRemove(m,r)?` <button class="danger small" data-unrole="${m.id}:${r}">Remove</button>`:''}`).join(' ')}</td><td>${m.has_login?(m.must_change_pin?'Starting PIN sent':'Active'):'<span class="note">No login yet</span>'}</td></tr>`).join('')}</tbody></table></div>
+  <div class="card section" style="max-width:560px"><h3>Add an official</h3><p class="note">Pick a member from the register. Add their phone number first if they have none, then give them a login from their page.</p><label for="roq">Member</label><input id="roq" placeholder="Type a name"><div id="rores"></div>
+  <label for="rorole">Role</label><select id="rorole"><option value="treasurer">Treasurer</option><option value="secretary">Secretary</option>${isSuper()?'<option value="admin">Admin</option>':''}</select><div class="err" id="roerr"></div><button id="roadd" style="margin-top:8px">Give role</button></div>`);
+}
+function pinForm(first){return`<div class="card" style="max-width:460px"><h2>${first?'Choose your own PIN':'Change PIN'}</h2>${first?'<p>You logged in with a starting PIN. Choose a PIN of 4 to 6 digits that only you know.</p>':''}<form id="pf"><label for="p0">${first?'Starting PIN':'Current PIN'}</label><input id="p0" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password"><label for="p1">New PIN</label><input id="p1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"><label for="p2">Repeat new PIN</label><input id="p2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"><div class="err" id="perr"></div><button type="submit" style="margin-top:8px">Save PIN</button>${first?'':' <button type="button" class="ghost" data-x>Cancel</button>'}</form></div>`}
+
+// ---------- routing ----------
+let busy=0;
+async function render(){
+  const app=document.getElementById('app');const my=++busy;
+  try{
+    if(!ME){app.innerHTML=viewLogin();return}
+    if(MEROW.must_change_pin){app.innerHTML=`<header><span class="brand">Check Point Welfare</span><button class="small" id="logout">Log out</button></header><main>${pinForm(true)}</main>`;return}
+    const h=location.hash.slice(1);let v;
+    if(!isOfficial()||h==='mine')v=await viewMine();
+    else if(h.startsWith('member-'))v=await viewMember(+h.slice(7));
+    else if(h==='members')v=await viewMembers();
+    else if(h==='record')v=await viewRecord();
+    else if(h==='contributions')v=await viewContributions();
+    else if(h==='audit')v=await viewAudit();
+    else if(h==='roles'&&isAdmin())v=await viewRoles();
+    else v=await viewDashboard();
+    if(my===busy)app.innerHTML=v;
+  }catch(e){if(my===busy)app.innerHTML=(ME&&MEROW?shell('',''):viewLogin()).replace('<main>','<main><p class="err">'+esc(errText(e))+'</p>')}
+}
+async function refresh(){await loadMe();if(isOfficial())await loadAll(true);await render()}
+function waModal(m,msg,head){
+  const url='https://wa.me/'+intl(m.phone)+'?text='+encodeURIComponent(msg);
+  modal(`<h3>${esc(head)}</h3><p>Tap Open WhatsApp. It opens a chat with <b>${esc(title(m.full_name))}</b> (${esc(local(m.phone))}) with this message ready. Then tap Send.</p><div class="wa">${esc(msg)}</div><div class="tools"><a href="${esc(url)}" target="_blank" rel="noopener"><button type="button">Open WhatsApp</button></a><button class="ghost" type="button" data-x>Done</button></div>`);
+}
+async function withBtn(btn,fn){if(btn)btn.disabled=true;try{await fn()}finally{if(btn)btn.disabled=false}}
+
+document.addEventListener('submit',async ev=>{
+  ev.preventDefault();const f=ev.target;const btn=f.querySelector('button[type=submit]');
+  if(f.id==='lf')await withBtn(btn,async()=>{const e=document.getElementById('lerr');const ph=intl(document.getElementById('lphone').value),pin=document.getElementById('lpin').value.trim();
+    if(!ph){e.textContent='Enter your phone number, for example 0712 345 678.';return}if(!/^\d{4,6}$/.test(pin)){e.textContent='Your PIN has 4 to 6 digits.';return}
+    const {error}=await sb.auth.signInWithPassword({email:'p'+ph+DOMAIN,password:'cpw:'+pin});
+    if(error){e.textContent=/rate|many/i.test(error.message)?'Too many tries. Wait a few minutes and try again.':'That phone number and PIN do not match. Check them and try again.';return}
+    await loadMe();sb.rpc('log_event',{p_action:'Log in',p_detail:'Logged in'});location.hash=isOfficial()?'dashboard':'mine';await refresh()});
+  if(f.id==='pf')await withBtn(btn,async()=>{const o=document.getElementById('p0').value,a=document.getElementById('p1').value,b=document.getElementById('p2').value;const e=document.getElementById('perr');
+    if(a!==b){e.textContent='The two new PINs are different.';return}
+    try{await rpc('change_my_pin',{p_old:o,p_new:a});await sb.auth.signInWithPassword({email:'p'+MEROW.phone+DOMAIN,password:'cpw:'+a});closeModal();toast('PIN saved');await refresh()}catch(x){e.textContent=errText(x)}});
+  if(f.id==='rf')await withBtn(btn,async()=>{const e=document.getElementById('rerr');if(!recFor){e.textContent='Choose the member first.';return}
+    const amt=Math.round(+document.getElementById('ramt').value||0),meth=document.getElementById('rmeth').value,code=document.getElementById('rcode').value.trim().toUpperCase();
+    try{await rpc('record_payment',{p_member:recFor,p_amount:amt,p_paid_on:document.getElementById('rdate').value,p_method:meth,p_code:code||null,p_event:+document.getElementById('rev').value||null,p_note:null});
+      await loadAll(true);const m=memById(recFor);toast('Saved. '+title(m.full_name)+' now has a balance of '+fmt(m.balance));recFor=null;await render()}catch(x){e.textContent=errText(x)}});
+});
+document.addEventListener('input',ev=>{
+  const t=ev.target;
+  const list=(id,attr)=>{const r=search(t.value);document.getElementById(id).innerHTML=r.length?`<div class="results">${r.map(m=>`<button type="button" ${attr}="${m.id}">${esc(title(m.full_name))} <span class="note">${esc(local(m.phone))}</span></button>`).join('')}</div>`:''};
+  if(t.id==='rq')list('rres','data-pick');
+  if(t.id==='roq')list('rores','data-ropick');
+  if(t.id==='neq')list('neres','data-nepick');
+  if(t.id==='mq'){mq=t.value;clearTimeout(t._h);t._h=setTimeout(async()=>{await render();const n=document.getElementById('mq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)}
+  if(t.id==='aq'){aq=t.value;clearTimeout(window._aqh);window._aqh=setTimeout(async()=>{await render();const n=document.getElementById('aq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},400)}
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeModal();if(ev.key==='Enter'){const r=ev.target.closest&&ev.target.closest('tr.click');if(r)r.click()}});
+document.addEventListener('click',async ev=>{
+  const t=ev.target.closest('button,tr.click,a');if(!t)return;const d=t.dataset;
+  try{
+  if(t.id==='logout'){await sb.auth.signOut();ME=null;MEROW=null;CACHE={};location.hash='';render();return}
+  if(t.id==='pinbtn'){modal(pinForm(false));return}
+  if(d.x!==undefined){closeModal();return}
+  if(d.open){location.hash='member-'+d.open;return}
+  if(d.mf){mf=d.mf;render();return}
+  if(d.pick){recFor=+d.pick;render();return}
+  if(t.id==='rclear'){recFor=null;render();return}
+  if(d.recfor){recFor=+d.recfor;location.hash='record';return}
+  if(d.ev){openEv=+d.ev;render();return}
+  if(t.id==='evback'){ev.preventDefault();openEv=null;render();return}
+  if(t.closest('nav')&&t.getAttribute('href')==='#contributions'){openEv=null}
+  if(d.pin){const m=memById(+d.pin);if(!m.phone){toast('Add a phone number for this member first (Edit details).');return}
+    modal(`<h3>${m.has_login?'Reset PIN':'Create login'} for ${esc(title(m.full_name))}</h3><p>They log in with ${esc(local(m.phone))} and this starting PIN, then choose their own.</p><label for="npin">Starting PIN (4 to 6 digits)</label><input id="npin" inputmode="numeric" maxlength="6" value="${randPin()}"><div class="err" id="npinerr"></div><div class="tools" style="margin-top:10px"><button data-dopin="${m.id}">Save and send by WhatsApp</button><button class="ghost" data-x>Cancel</button></div>`);return}
+  if(d.dopin){const m=memById(+d.dopin);const pin=document.getElementById('npin').value.trim();
+    await withBtn(t,async()=>{try{await rpc('issue_pin',{p_member:m.id,p_pin:pin})}catch(x){document.getElementById('npinerr').textContent=errText(x);throw x}});
+    await loadAll(true);await render();
+    waModal(m,`Check Point Welfare: your ${m.has_login?'new ':''}starting PIN is ${pin}. Open ${C.APP_LINK||'the Check Point Welfare link'} and log in with this phone number (${local(m.phone)}), then choose your own PIN. Do not share it.`,m.has_login?'PIN reset':'Login created');return}
+  if(d.remind){const m=memById(+d.remind);const e=CACHE.events.find(x=>x.id===openEv);const x=(CACHE.unpaid||[]).find(u=>u.m.id===m.id);
+    waModal(m,`Hello ${title(m.full_name.split(' ')[0])}, a reminder from Check Point Welfare: your contribution of ${fmt(x?x.owe:e.amount)} for ${title(e.title)} is still due. You can check your record at ${C.APP_LINK||'the Check Point Welfare link'}. Thank you.`,'Payment reminder');sb.rpc('log_event',{p_action:'Reminder',p_detail:m.full_name+': reminder for '+e.title});return}
+  if(t.id==='copyun'){const e=CACHE.events.find(x=>x.id===openEv);const txt='Check Point Welfare: still to pay for '+title(e.title)+'\n'+(CACHE.unpaid||[]).map((x,i)=>(i+1)+'. '+title(x.m.full_name)+' ('+fmt(x.owe)+')').join('\n');
+    navigator.clipboard.writeText(txt).then(()=>toast('List copied. Paste it in the WhatsApp group.'),()=>toast('Copy was blocked by the browser'));return}
+  if(d.evstat){const [id,s]=d.evstat.split(':');await rpc('set_contribution_status',{p_event:+id,p_status:s});await loadAll(true);render();return}
+  if(d.waive){const [mid,eid,on]=d.waive.split(':').map(Number);let reason=null;
+    if(on){modal(`<h3>Waive this contribution?</h3><p>The member will not owe it.</p><label for="wr">Reason</label><input id="wr" placeholder="For example: member being supported"><div class="err" id="wrerr"></div><div class="tools" style="margin-top:10px"><button data-dowaive="${mid}:${eid}">Waive</button><button class="ghost" data-x>Cancel</button></div>`);return}
+    await rpc('set_waiver',{p_member:mid,p_event:eid,p_waived:false,p_reason:null});await loadAll(true);render();return}
+  if(d.dowaive){const [mid,eid]=d.dowaive.split(':').map(Number);const r=document.getElementById('wr').value.trim();if(r.length<3){document.getElementById('wrerr').textContent='Give a short reason.';return}
+    await rpc('set_waiver',{p_member:mid,p_event:eid,p_waived:true,p_reason:r});closeModal();await loadAll(true);render();return}
+  if(d.rev){modal(`<h3>Reverse this payment?</h3><p>${esc(d.revtxt)}. The payment stays visible, marked reversed.</p><label for="rreason">Reason</label><input id="rreason" placeholder="For example: entered for the wrong member"><div class="err" id="rrerr"></div><div class="tools" style="margin-top:10px"><button class="danger" data-dorev="${d.rev}">Reverse payment</button><button class="ghost" data-x>Cancel</button></div>`);return}
+  if(d.dorev){try{await rpc('reverse_payment',{p_payment:+d.dorev,p_reason:document.getElementById('rreason').value})}catch(x){document.getElementById('rrerr').textContent=errText(x);return}closeModal();await loadAll(true);render();toast('Payment reversed');return}
+  if(d.edit||t.id==='addm'){const m=d.edit?memById(+d.edit):null;
+    modal(`<h3>${m?'Edit '+esc(title(m.full_name)):'Add member'}</h3>${m?'<p class="note">Changing a phone number? Confirm the member\'s identity first, in person or on a call.</p>':''}<label for="emn">Full name</label><input id="emn" value="${esc(m?m.full_name:'')}"><label for="emp">Phone number</label><input id="emp" inputmode="tel" value="${esc(m?local(m.phone):'')}" placeholder="0712 345 678"><label for="ema">Other names (comma separated)</label><input id="ema" value="${esc(m?(m.aliases||[]).join(', '):'')}">${m?`<label for="ems">Status</label><select id="ems">${['active','inactive','deceased'].map(s=>`<option ${m.status===s?'selected':''}>${s}</option>`).join('')}</select>`:'<p class="note">New members owe contributions started after they join.</p>'}<div class="err" id="emerr"></div><div class="tools" style="margin-top:10px"><button data-saveedit="${m?m.id:''}">Save</button><button class="ghost" data-x>Cancel</button></div>`);return}
+  if(d.saveedit!==undefined){const id=d.saveedit?+d.saveedit:null;
+    try{const nid=await rpc('save_member',{p_id:id,p_name:document.getElementById('emn').value,p_phone:document.getElementById('emp').value,p_aliases:document.getElementById('ema').value.split(',').map(s=>s.trim()).filter(Boolean),p_status:id?document.getElementById('ems').value:'active'});
+      closeModal();await loadAll(true);toast('Saved');if(!id)location.hash='member-'+nid;else render()}catch(x){document.getElementById('emerr').textContent=errText(x)}return}
+  if(t.id==='csv'){await loadAll(true);const ev=CACHE.events;const st=[];for(let i=0;;i+=1000){const part=await q(sb.from('member_event_status').select('member_id,event_id,paid').order('member_id').order('event_id').range(i,i+999));st.push(...part);if(part.length<1000)break}const P={};st.forEach(s=>P[s.member_id+':'+s.event_id]=s.paid);
+    const rows=[['No','Name','Phone',...ev.map(e=>title(e.title)),'Total','Balance']].concat(CACHE.members.map(m=>[m.reg_no,m.full_name,local(m.phone),...ev.map(e=>+P[m.id+':'+e.id]||''),m.paid,m.balance]));
+    CACHE.csv=rows.map(r=>r.map(c=>/[",\n]/.test(String(c))?'"'+String(c).replace(/"/g,'""')+'"':c).join(',')).join('\n');modal(`<h3>Register ready</h3><p>${rows.length-1} members, one column per contribution. Tap Copy, then paste into Excel or Google Sheets.</p><div class="tools"><button id="docsv">Copy</button><button class="ghost" data-x>Close</button></div>`);return}
+  if(t.id==='docsv'){navigator.clipboard.writeText(CACHE.csv).then(()=>{closeModal();toast('Register copied. Paste it into Excel or Google Sheets.')},()=>toast('Copy was blocked by the browser'));return}
+  if(t.id==='newev'){modal(`<h3>Start a new contribution</h3><label for="neq">Member being supported</label><input id="neq" placeholder="Type a name"><div id="neres"></div><input type="hidden" id="neben"><label for="netitle">Title</label><input id="netitle" placeholder="Usually the member's name"><label for="neamt">Amount per member (KES)</label><input id="neamt" type="number" value="500" min="1"><label for="nedue">Due date</label><input id="nedue" type="date" value="${addDays(today(),30)}"><label class="check"><input type="checkbox" id="newaive"> The supported member does not pay towards their own contribution</label><div class="err" id="neerr"></div><div class="tools" style="margin-top:10px"><button id="nesave">Start contribution</button><button class="ghost" data-x>Cancel</button></div>`);return}
+  if(d.nepick){const m=memById(+d.nepick);document.getElementById('neben').value=m.id;document.getElementById('neq').value=title(m.full_name);document.getElementById('netitle').value=m.full_name;document.getElementById('neres').innerHTML='';return}
+  if(t.id==='nesave'){try{const id=await rpc('start_contribution',{p_title:document.getElementById('netitle').value,p_beneficiary:+document.getElementById('neben').value||null,p_amount:+document.getElementById('neamt').value,p_due:document.getElementById('nedue').value||null,p_waive_beneficiary:document.getElementById('newaive').checked});
+      closeModal();await loadAll(true);openEv=id;location.hash='contributions';render();toast('Contribution started')}catch(x){document.getElementById('neerr').textContent=errText(x)}return}
+  if(d.ropick){roSel=+d.ropick;document.getElementById('roq').value=title(memById(roSel).full_name);document.getElementById('rores').innerHTML='';return}
+  if(t.id==='roadd'){if(!roSel){document.getElementById('roerr').textContent='Choose a member from the list.';return}try{await rpc('set_role',{p_member:roSel,p_role:document.getElementById('rorole').value,p_on:true});roSel=null;toast('Role given');render()}catch(x){document.getElementById('roerr').textContent=errText(x)}return}
+  if(d.unrole){const [id,r]=d.unrole.split(':');await rpc('set_role',{p_member:+id,p_role:r,p_on:false});toast('Role removed');render();return}
+  }catch(x){toast(errText(x))}
+});
+document.getElementById('modal').addEventListener('click',ev=>{if(ev.target.id==='modal')closeModal()});
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+sb.auth.onAuthStateChange((evt)=>{if(evt==='SIGNED_OUT'){ME=null;MEROW=null;CACHE={};render()}});
+if(!C.SUPABASE_URL||/YOUR-PROJECT/.test(C.SUPABASE_URL)){document.getElementById('app').innerHTML='<header><span class="brand">Check Point Welfare</span></header><main><h1>Almost ready</h1><p>Fill in config.js with the Supabase project URL and anon key.</p></main>'}
+else refresh();
+}
+</script>
+</body>
+</html>
