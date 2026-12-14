@@ -311,13 +311,46 @@ async function viewDashboard(){
   ${credit?`<p class="note">Members' credit (overpaid): ${fmt(credit)}</p>`:''}`);
 }
 let mf='all',mq='';
+const MF={all:'All members',owe:'Members not fully paid',full:'Fully paid members',nologin:'Members with no login yet',officials:'Officials only'};
+function filteredMembers(){
+  let list=mf==='officials'?(CACHE.members||[]).filter(m=>!isMember(m)):MEMBERS();
+  if(mq){const s=new Set(search(mq,999));list=list.filter(m=>s.has(m))}
+  if(mf==='owe')list=list.filter(m=>!cardActive(m));if(mf==='full')list=list.filter(m=>cardActive(m));if(mf==='nologin')list=list.filter(m=>!m.has_login);
+  return list;
+}
+const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+src+'"]'))return ok();const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(new Error('Could not load the PDF tool. Check your connection.'));document.head.appendChild(e)});
+async function downloadPdf(){
+  await loadJs('jspdf.min.js');await loadJs('jspdf.autotable.min.js');
+  const list=filteredMembers().slice().sort((a,b)=>a.full_name.localeCompare(b.full_name));
+  if(!list.length){toast('No members in this list.');return}
+  const ev=CACHE.events;const st=[];for(let i=0;;i+=1000){const part=await q(sb.from('member_event_status').select('member_id,event_id,paid').order('member_id').order('event_id').range(i,i+999));st.push(...part);if(part.length<1000)break}
+  const P={};st.forEach(x=>P[x.member_id+':'+x.event_id]=+x.paid);
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  const nEv=ev.length,pageW=297,mL=8,mR=8,avail=pageW-mL-mR;
+  const wNo=8,wName=40,wTot=15,wBal=16,wEv=Math.max(8,(avail-wNo-wName-wTot-wBal)/Math.max(1,nEv));
+  const label=(MF[mf]||'Members')+(mq?' matching "'+mq+'"':'')+' · '+list.length+' member'+(list.length===1?'':'s')+' · '+niceD(today());
+  const n=v=>v?Math.round(v).toLocaleString('en-KE'):'';
+  const head=[[{content:'CHECK POINT COMMUNITY WELFARE MEMBERS CONTRIBUTION REGISTER.\n'+label,colSpan:nEv+4,styles:{halign:'center',fontSize:13,fontStyle:'bold',cellPadding:{top:2.5,bottom:2.5,left:2,right:2},lineWidth:{bottom:0.6,top:0,left:0,right:0}}}],
+    [{content:'',styles:{}},{content:'NAMES',styles:{halign:'left'}}].concat(ev.map(e=>{const t=e.title.trim(),i=t.indexOf(' ');return{content:i>0?t.slice(0,i)+'\n'+t.slice(i+1):t,styles:{fontSize:5.6,halign:'left',valign:'bottom'}}})).concat([{content:'TOTAL',styles:{valign:'bottom'}},{content:'BALANCE',styles:{valign:'bottom'}}])];
+  const body=list.map((m,i)=>[String(i+1),m.full_name+((m.aliases||[]).length?' ('+m.aliases.join(', ')+')':'')].concat(ev.map(e=>n(P[m.id+':'+e.id]))).concat([n(m.paid),String(Math.round(+m.balance).toLocaleString('en-KE'))]));
+  const cs={0:{cellWidth:wNo,halign:'center',fontStyle:'bold',fontSize:9},1:{cellWidth:wName,halign:'left'}};
+  for(let j=0;j<nEv;j++)cs[2+j]={cellWidth:wEv,halign:'right'};cs[2+nEv]={cellWidth:wTot,halign:'right',fontStyle:'bold'};cs[3+nEv]={cellWidth:wBal,halign:'right',fontStyle:'bold'};
+  const tableW=wNo+wName+wEv*nEv+wTot+wBal;let top=null;
+  window.autoTable(doc,{head,body,startY:10,margin:{left:mL,right:mR,top:10,bottom:12},theme:'grid',tableWidth:tableW,
+    styles:{font:'helvetica',fontSize:7.5,textColor:0,lineColor:0,lineWidth:0.15,cellPadding:{top:1.2,bottom:1.2,left:1,right:1},overflow:'linebreak',valign:'middle'},
+    headStyles:{fillColor:false,textColor:0,fontStyle:'bold',fontSize:7.5,halign:'center',lineWidth:0.15,lineColor:0},
+    bodyStyles:{fillColor:false},alternateRowStyles:{fillColor:false},columnStyles:cs,showHead:'everyPage',
+    willDrawPage:d=>{top=d.cursor?d.cursor.y:10},
+    didParseCell:d=>{if(d.section==='body'&&d.column.index===1&&String(d.cell.raw).length>24)d.cell.styles.fontSize=6.5},
+    didDrawPage:d=>{doc.setLineWidth(0.7);doc.setDrawColor(0);const y0=top==null?10:top;doc.rect(mL,y0,tableW,d.cursor.y-y0);doc.setFontSize(7);doc.setFont('helvetica','normal');doc.text('Page '+doc.getNumberOfPages(),pageW-mR,205,{align:'right'});top=null}});
+  const fn='checkpoint-welfare-'+(mf||'all')+'-'+today()+'.pdf';
+  doc.save(fn);toast('PDF downloaded: '+fn);
+}
 async function viewMembers(){
   await loadAll();
   const offOnly=(CACHE.members||[]).filter(m=>!isMember(m));
-  let list=mf==='officials'?offOnly:MEMBERS();
-  if(mq){const s=new Set(search(mq,999));list=list.filter(m=>s.has(m))}
-  if(mf==='owe')list=list.filter(m=>!cardActive(m));if(mf==='full')list=list.filter(m=>cardActive(m));if(mf==='nologin')list=list.filter(m=>!m.has_login);
-  return shell('members',`<div class="bar-head"><h1 style="margin:0">Members</h1><div class="tools"><button class="ghost" id="addm">Add member</button><button class="ghost" id="csv">Export CSV</button></div></div>
+  const list=filteredMembers();
+  return shell('members',`<div class="bar-head"><h1 style="margin:0">Members</h1><div class="tools"><button class="ghost" id="addm">Add member</button><button class="ghost" id="csv">Export CSV</button><button id="pdfdl">Download PDF</button></div></div>
   <div class="tools" style="margin-bottom:16px"><input id="mq" placeholder="Search name, nickname or phone" value="${esc(mq)}" style="max-width:340px">
   ${[['all','All'],['owe','Owing'],['full','Fully paid'],['nologin','No login yet']].concat(offOnly.length?[['officials','Officials only']]:[]).map(([k,t])=>`<button class="chip ${mf===k?'on':''}" data-mf="${k}">${t}</button>`).join('')}<span class="note">${list.length} shown</span></div>
   <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>No.</th><th>Name</th><th>Phone</th><th class="num">Paid</th><th class="num">Balance</th><th>Card</th></tr></thead><tbody>
@@ -440,6 +473,7 @@ document.addEventListener('click',async ev=>{
   if(d.pick){recFor=+d.pick;render();return}
   if(t.id==='rclear'){recFor=null;render();return}
   if(d.recfor){recFor=+d.recfor;location.hash='record';return}
+  if(t.id==='pdfdl'){await withBtn(t,downloadPdf);return}
   if(t.id==='gorec'){recFor=null;location.hash='record';return}
   if(d.setmem){const [id,on]=d.setmem.split(':').map(Number);await rpc('set_is_member',{p_member:id,p_on:!!on});await loadAll(true);toast(on?'Marked as a welfare member':'Marked as official only');render();return}
   if(d.remindbal){const m=memById(+d.remindbal);const owe=+m.balance>0;
