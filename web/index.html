@@ -4,78 +4,140 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Check Point Welfare</title>
-<meta name="theme-color" content="#0b5d63">
+<meta name="theme-color" content="#0E3B37">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--mute:light-dark(#5b6470,#9aa7ad);--rule:light-dark(#e1e5e8,#24343a);--panel:light-dark(#f4f7f8,#132024);--teal:light-dark(#0b5d63,#5cc2c9);--tealbg:light-dark(#0b5d63,#0f3d41);--red:light-dark(#b3261e,#ff8a80);--redbg:light-dark(#fdecea,#3a1a18);--okbg:light-dark(#e3f1f1,#123236)}
+:root{color-scheme:light;--bg:#F4F6F5;--card:#FFFFFF;--ink:#13201F;--mute:#5B6B69;--rule:#E3ECEA;--teal:#0E6B63;--tealdk:#0A4F49;--deep:#0E3B37;--mint:#2BB3A3;--okbg:#DDEFEC;--amber:#A4561A;--amberbg:#FBEBD9;--red:#B3261E;--redbg:#FDECEA;--panel:#F4F6F5}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .4em}
-h1{font-size:clamp(30px,4.5vw,46px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.15;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(24px,3.4vw,32px)}h2{font-size:clamp(18px,2.2vw,22px)}h3{font-size:17px}
 a{color:var(--teal)}
 button,input,select{font:inherit;font-size:16px}
-button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:var(--bg);font-weight:600;cursor:pointer}
+button{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--teal);background:var(--teal);color:#fff;font-weight:600;cursor:pointer}
+button:hover{background:var(--tealdk);border-color:var(--tealdk)}
 button:disabled{opacity:.6;cursor:wait}
-button.ghost{background:transparent;color:var(--teal)}
-button.small{min-height:36px;padding:0 12px;font-size:14px}
-button.danger{border-color:var(--red);color:var(--red);background:transparent}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-input,select{min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
-label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
-header{background:var(--tealbg);color:#fff;padding:14px max(16px,4vw);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
-header .brand{font-family:"Libre Caslon Text",Georgia,serif;font-size:22px;margin-right:auto}
-header .who{font-size:14px;opacity:.9}
-header button{background:transparent;border-color:rgba(255,255,255,.6);color:#fff;min-height:36px}
-nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(16px,4vw);border-bottom:1px solid var(--rule)}
-nav a{flex:none;padding:14px 12px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;border-bottom:3px solid transparent}
-nav a.on{color:var(--teal);border-bottom-color:var(--teal)}
-main{max-width:1180px;margin:0 auto;padding:clamp(20px,3vw,40px) max(16px,4vw) 64px}
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-.two{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
-.fig{border-top:2px solid var(--ink);padding-top:10px}
-.fig .n{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(24px,2.8vw,34px);line-height:1.1}
-.fig .l{font-size:14px;color:var(--mute)}
-.fig.alert{border-top-color:var(--red)}.fig.alert .n{color:var(--red)}
-.fig.good{border-top-color:var(--teal)}.fig.good .n{color:var(--teal)}
-.hero{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:end;margin-bottom:28px}
-.big{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(40px,7vw,72px);line-height:1}
-.big.owe{color:var(--red)}.big.ok{color:var(--teal)}
-.bar{height:12px;background:var(--panel);border-radius:6px;overflow:hidden;border:1px solid var(--rule)}
-.bar i{display:block;height:100%;background:var(--teal)}
-.rows{display:grid;gap:10px}
-.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
-.row .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.ghost{background:var(--card);color:var(--teal);border-color:#CBD8D5}button.ghost:hover{background:var(--okbg)}
+button.small{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+button.danger{border-color:#E7B4AF;color:var(--red);background:var(--card)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,tr.click:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+input,select{min-height:48px;padding:0 14px;border:1.5px solid #CBD8D5;border-radius:12px;background:var(--card);color:var(--ink);width:100%}
+input:focus,select:focus{border-color:var(--teal)}
+label{display:block;font-size:13px;font-weight:600;color:#3C4B49;margin:14px 0 6px}
+.top{background:var(--deep);color:#fff;padding:10px max(16px,3vw);display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:7;min-height:60px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--mint);color:var(--deep);display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif;flex:none}
+.brand{font-weight:600;font-size:16px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who{font-size:13px;color:#CFE7E3;white-space:nowrap}
+.top button{white-space:nowrap;background:transparent;border-color:#2E5C57;color:#fff;min-height:38px;padding:0 12px;font-size:14px}.top button:hover{background:#1E5550}
+.wrap{display:flex;align-items:flex-start}
+.side{display:none}
+main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:clamp(18px,3vw,32px) max(16px,3vw) 64px}
+.has-tabs main{padding-bottom:110px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:6;padding:6px 0 max(8px,env(safe-area-inset-bottom))}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-height:52px;font-size:11px;color:var(--mute);text-decoration:none;font-weight:500}
+.tabbar a.on{color:var(--teal);font-weight:700}
+.tabbar .plus{width:50px;height:50px;margin-top:-26px;border-radius:16px;background:var(--teal);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(14,107,99,.35)}
+@media(min-width:900px){
+ .side{display:flex;flex-direction:column;gap:4px;width:232px;flex:none;background:var(--deep);padding:18px 12px;position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto}
+ .side a{display:flex;gap:10px;align-items:center;color:#CFE7E3;text-decoration:none;padding:11px 12px;border-radius:10px;font-size:15px}
+ .side a:hover{background:#174944}.side a.on{background:#1E5550;color:#fff;font-weight:600}
+ .tabbar{display:none}.has-tabs main{padding-bottom:64px}
+}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.evrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #EEF2F1}.evrow:last-child{border-bottom:0}.evrow .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--teal)}.evrow .dot.no{background:#C9772E}.evrow .dot.w{background:#B8C4C2}.evrow .nm{flex:1;min-width:0}.evrow .nm div:first-child{font-weight:600;font-size:14px}.evrow .nm div+div{font-size:12px;color:var(--mute)}
+@media(max-width:640px){.who{display:none}.has-tabs #pinbtn{display:none}.top button{padding:0 10px;font-size:13px}.hello .tools{display:none}}
+.hello{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.hello .sub{font-size:14px;color:var(--mute)}
+.rolechip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--okbg);color:var(--tealdk);margin-left:6px;vertical-align:middle}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:clamp(16px,2vw,22px)}
+.fig{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px}
+.fig .l{font-size:13px;color:var(--mute)}
+.fig .n{font:700 clamp(22px,2.6vw,28px)/1.15 "Space Grotesk",sans-serif;margin:4px 0 2px}
+.fig .s{font-size:13px;font-weight:600;color:var(--teal)}.fig .s.warn{color:var(--amber)}.fig .s.mute{color:var(--mute)}
+.fig.alert .n{color:var(--amber)}.fig.good .n{color:var(--teal)}
+.ringcard{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.big{font:700 clamp(32px,5vw,44px)/1.05 "Space Grotesk",sans-serif}
+.big.owe{color:var(--amber)}.big.ok{color:var(--teal)}
+.bar{height:10px;background:var(--rule);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}.bar i.low{background:#E08A3C}
+.cells{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;margin-top:8px}
+.cells i{height:22px;border-radius:4px;background:var(--teal)}.cells i.no{background:#F3D2B3}.cells i.w{background:var(--rule)}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:14px}
+.row .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}.row .p{text-align:right;color:var(--mute)}
+.chart{display:flex;align-items:flex-end;gap:clamp(4px,1vw,12px);height:180px;border-bottom:1px solid var(--rule);padding-top:8px}
+.chart .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.chart .c b{display:block;width:100%;max-width:44px;border-radius:6px 6px 2px 2px;background:#9FD3CB}.chart .c b.cur{background:var(--teal)}
+.chart .c span{font-size:10px;color:var(--mute);white-space:nowrap}
+.chartx{display:flex;gap:clamp(4px,1vw,12px)}.chartx span{flex:1;text-align:center;font-size:11px;color:var(--mute)}
+.stackbar{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:2px;margin:6px 0 14px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;font-size:14px}
+.legend div{display:flex;align-items:center;gap:8px}.legend i{width:10px;height:10px;border-radius:3px;flex:none}.legend b{margin-left:auto}
+.person{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #EEF2F1}.person:last-child{border-bottom:0}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;background:var(--amberbg);color:var(--amber)}
+.person .nm{flex:1;min-width:0}.person .nm div:first-child{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.person .nm div+div{font-size:12px;color:var(--mute)}
 .scroll{overflow-x:auto}
+main>.scroll,main>.two>div>.scroll{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:6px 14px}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--ink);padding:8px 10px 6px}
-td{border-bottom:1px solid var(--rule);padding:10px}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--rule);padding:8px 10px;text-transform:uppercase;letter-spacing:.03em}
+td{border-bottom:1px solid #EEF2F1;padding:11px 10px}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-tr.click{cursor:pointer}tr.click:hover td{background:var(--panel)}
-.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
-.pill.paid{background:var(--okbg);color:var(--teal)}.pill.owe{background:var(--redbg);color:var(--red)}.pill.part{background:var(--panel);color:var(--ink);border:1px solid var(--rule)}.pill.rev{background:var(--panel);color:var(--mute);text-decoration:line-through}
-.section{margin-top:40px}
+tr.click{cursor:pointer}tr.click:hover td{background:#F7FAF9}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill.paid{background:var(--okbg);color:var(--tealdk)}.pill.owe{background:var(--amberbg);color:#8A4815}.pill.part{background:var(--panel);color:var(--ink);border:1px solid var(--rule)}.pill.rev{background:var(--panel);color:var(--mute);text-decoration:line-through}
+.section{margin-top:20px}
 .bar-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bar-head h2,.bar-head h3{margin:0}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{min-height:36px;padding:0 14px;border-radius:99px;background:transparent;color:var(--ink);border:1px solid var(--rule);font-weight:500;font-size:14px}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.card{border:1px solid var(--rule);border-radius:12px;padding:20px;background:var(--bg)}
+.chip{min-height:38px;padding:0 14px;border-radius:99px;background:var(--card);color:var(--ink);border:1px solid var(--rule);font-weight:500;font-size:14px}
+.chip:hover{background:var(--okbg);border-color:var(--okbg)}.chip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
 .note{font-size:13px;color:var(--mute)}
 .err{color:var(--red);font-size:14px;margin-top:6px;min-height:1em}
-.results{border:1px solid var(--rule);border-radius:8px;margin-top:4px;max-height:260px;overflow:auto}
+.results{border:1px solid var(--rule);border-radius:12px;margin-top:4px;max-height:260px;overflow:auto;background:var(--card)}
 .results button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--rule);border-radius:0;font-weight:400}
 .results button:hover,.results button:focus{background:var(--panel)}
-.login{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.loginpg{min-height:100vh;background:var(--deep);display:flex;flex-direction:column}
+.loginpg form{flex:1}
+#lpin::placeholder{letter-spacing:normal}
+@media(min-width:760px){.loginpg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}.loginpg form{flex:none}}
+.loginpg .intro{color:#fff;padding:48px max(28px,6vw) 32px;display:flex;flex-direction:column;gap:16px}
+.loginpg .intro h1{font-size:clamp(30px,4.5vw,48px);color:#fff;margin:0}.loginpg .intro p{color:#A9D5CF;font-size:16px;margin:0;max-width:30em}
+.loginpg .logo{width:52px;height:52px;font-size:22px;border-radius:16px}
+.loginpg form{background:var(--card);border-radius:28px 28px 0 0;padding:32px max(24px,5vw) 40px;display:flex;flex-direction:column}
+@media(min-width:760px){.loginpg form{border-radius:24px;margin:40px max(24px,5vw);align-self:center;max-width:460px;width:100%}}
+.prefix{display:flex;align-items:stretch;border:1.5px solid #CBD8D5;border-radius:12px;overflow:hidden;background:var(--card)}
+.prefix span{display:flex;align-items:center;padding:0 12px;background:var(--panel);font-weight:600;color:#3C4B49;border-right:1px solid #CBD8D5}
+.prefix input{border:0;border-radius:0}.prefix:focus-within{border-color:var(--teal)}
+.hint{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border-radius:14px;padding:14px;font-size:13px;color:#3C4B49;margin-top:16px}
+.mcard{position:relative;overflow:hidden;border-radius:20px;padding:20px 22px;color:#fff;background:#0E3B37;aspect-ratio:1.586;max-width:440px;width:100%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 30px rgba(14,59,55,.25)}
+.mcard::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-110px;background:#0E6B63;opacity:.7}
+.mcard::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:30px;bottom:-120px;background:#2BB3A3;opacity:.25}
+.mcard>*{position:relative;z-index:1}
+.mcard.off{background:#3F4645;filter:saturate(.2)}
+.mcard .mt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mcard .lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#CFE7E3}
+.mcard .nm{font:600 clamp(18px,4.6vw,24px)/1.15 "Space Grotesk",sans-serif;margin-top:4px}
+.mcard .mb{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font-size:13px}
+.mcard .st{font-size:12px;font-weight:700;letter-spacing:.08em;padding:5px 12px;border-radius:99px;background:#2BB3A3;color:#0E3B37}
+.mcard.off .st{background:#F0A35E;color:#3A1E06}
+.mcard .no{font:600 15px "Space Grotesk",monospace;letter-spacing:.08em}
+.cardwarn{background:var(--amberbg);color:#6B3A0F;border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px;max-width:440px}
+.cardok{background:var(--okbg);color:var(--tealdk);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px;max-width:440px}
+.paybox{background:var(--okbg);border-radius:16px;padding:16px;font-size:15px}
+.modal{position:fixed;inset:0;background:rgba(9,30,28,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
 .modal.open{display:flex}
 .modal .card{max-width:520px;width:100%;max-height:90vh;overflow:auto}
-.wa{background:light-dark(#e7f7ee,#12301f);border-radius:12px;padding:14px 16px;white-space:pre-wrap;font-size:15px;margin:12px 0}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px;font-size:15px;display:none;z-index:10;max-width:90vw}
-.preview{background:var(--panel);border-radius:10px;padding:14px 16px;font-size:15px;margin-top:16px}
+.wa{background:#E7F7EE;border-radius:12px;padding:14px 16px;white-space:pre-wrap;font-size:15px;margin:12px 0}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-size:15px;display:none;z-index:10;max-width:90vw}
+.preview{background:var(--panel);border-radius:12px;padding:14px 16px;font-size:15px;margin-top:16px}
 .check{display:flex;gap:8px;align-items:center;font-weight:400}.check input{width:auto;min-height:0}
+.morelist a{display:flex;align-items:center;justify-content:space-between;padding:16px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font-weight:500}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3em}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -125,76 +187,141 @@ async function loadMe(){
   const m=await q(sb.from('members').select('id').eq('user_id',ME.id).maybeSingle());
   if(!m){await sb.auth.signOut();ME=null;return}
   MEROW=(await q(sb.from('member_balances').select('*').eq('id',m.id)))[0];
+  try{const st=await q(sb.from('app_settings').select('*'));CACHE.settings={};st.forEach(r=>CACHE.settings[r.key]=r.value)}catch(x){CACHE.settings={}}
 }
 async function loadAll(force){
   if(!force&&CACHE.members)return;
   const [members,events]=await Promise.all([
     q(sb.from('member_balances').select('*').order('full_name')),
     q(sb.from('event_summary').select('*').order('id'))]);
-  CACHE={members,events};
+  CACHE={members,events,settings:CACHE.settings||{}};
 }
 const memById=id=>(CACHE.members||[]).find(m=>m.id===id);
 function search(qs,limit){qs=qs.trim().toLowerCase();if(!qs)return[];const qd=qs.replace(/\D/g,'');return(CACHE.members||[]).filter(m=>m.full_name.toLowerCase().includes(qs)||(m.aliases||[]).some(a=>a.toLowerCase().includes(qs))||(qd.length>=3&&(m.phone||'').includes(qd.replace(/^0/,'')))).slice(0,limit||8)}
 function status(paid,due,waived){if(waived)return'<span class="pill part">Waived</span>';if(+paid>=+due)return'<span class="pill paid">Paid</span>';if(+paid>0)return'<span class="pill part">Part paid</span>';return'<span class="pill owe">Not paid</span>'}
 
 // ---------- views ----------
+const IC={
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ members:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5"/>',
+ record:'<path d="M12 5v14M5 12h14"/>',
+ contributions:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 15v-3M12 15V9M16 15v-5"/>',
+ audit:'<path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/>',
+ roles:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+ mine:'<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4M6 16c.5-1.5 1.7-2 3-2s2.5.5 3 2"/>',
+ more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
+};
+const ico=(k,s)=>`<svg aria-hidden="true" width="${s||20}" height="${s||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+const MEMBERS=()=>(CACHE.members||[]).filter(m=>m.is_member!==false);
+const isMember=m=>m&&m.is_member!==false;
+const cardActive=m=>+m.balance<=0&&+m.n_paid>=+m.n_due;
+const cardNo=m=>'CPW-'+String(m.reg_no||m.id).padStart(4,'0');
+const initials=s=>String(s||'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const greet=()=>{const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'};
+const kfmt=n=>{n=+n||0;return n>=1e6?'KES '+(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':n>=1e4?'KES '+Math.round(n/1e3)+'K':fmt(n)};
+const ring=(pct,label)=>{const r=50,c=2*Math.PI*r,v=Math.max(0,Math.min(100,pct));return`<svg role="img" aria-label="${v}% ${esc(label)}" width="112" height="112" viewBox="0 0 120 120" style="flex:none"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#E3ECEA" stroke-width="14"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="#0E6B63" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(c*v/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="60" text-anchor="middle" font-family="Space Grotesk" font-size="26" font-weight="700" fill="#13201F">${v}%</text><text x="60" y="80" text-anchor="middle" font-family="Inter" font-size="11" fill="#5B6B69">${esc(label)}</text></svg>`};
+
 function viewLogin(){
-  return `<header><span class="brand">Check Point Welfare</span></header><main><div class="login">
-  <div><h1>Your contributions, on your phone</h1><p>Log in with your phone number and the PIN the treasurer or secretary sent you on WhatsApp.</p></div>
-  <form id="lf" class="card" autocomplete="on"><label for="lphone">Phone number</label><input id="lphone" inputmode="tel" autocomplete="username" placeholder="0712 345 678">
-  <label for="lpin">PIN</label><input id="lpin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="4 to 6 digits">
-  <div class="err" id="lerr"></div><button type="submit" style="width:100%;margin-top:6px">Log in</button>
-  <p class="note">Forgot your PIN? Ask the treasurer or secretary. They will send a new one to your WhatsApp.</p></form></div></main>`;
+  return `<div class="loginpg"><div class="intro"><div class="logo">CP</div><h1>Check Point Welfare</h1><p>See your contributions, your balance, your membership card and every payment you've made, any time.</p></div>
+  <form id="lf" autocomplete="on"><h2 style="margin:0 0 4px">Log in</h2>
+  <label for="lphone">Phone number</label><div class="prefix"><span>+254</span><input id="lphone" inputmode="tel" autocomplete="username" placeholder="712 345 678"></div>
+  <label for="lpin">PIN</label><input id="lpin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="4 to 6 digits" style="letter-spacing:.3em">
+  <div class="err" id="lerr"></div><button type="submit" style="width:100%;min-height:52px;margin-top:4px">Log in</button>
+  <div class="hint">${ico('info')}<span>Forgot your PIN? Ask the treasurer or secretary. They'll send a new one to your WhatsApp.</span></div>
+  <p class="note" style="display:flex;gap:6px;align-items:center;justify-content:center;margin-top:18px">${ico('lock',14)} Only you and the officials can see your record</p></form></div>`;
 }
 function shell(active,body){
-  const tabs=isOfficial()?[['dashboard','Dashboard'],['members','Members'],['record','Record payment'],['contributions','Contributions'],['audit','Audit log']].concat(isAdmin()?[['roles','Officials']]:[]).concat([['mine','My record']]):[];
-  return `<header><span class="brand">Check Point Welfare</span><span class="who">${esc(title(MEROW.full_name))} · ${esc(roleName(MEROW.roles))}</span><button class="small" id="pinbtn">Change PIN</button><button class="small" id="logout">Log out</button></header>
-  ${tabs.length?`<nav>${tabs.map(([h,t])=>`<a href="#${h}" class="${h===active?'on':''}">${t}</a>`).join('')}</nav>`:''}<main>${body}</main>`;
+  const off=isOfficial();
+  const tabs=off?[['dashboard','Dashboard','home'],['members','Members','members'],['record','Record payment','record'],['contributions','Contributions','contributions'],['audit','Audit log','audit']].concat(isAdmin()?[['roles','Officials & settings','roles']]:[]).concat(isMember(MEROW)?[['mine','My record','mine']]:[]):[];
+  const bottom=off?[['dashboard','Home','home'],['members','Members','members'],['record','Record','record'],['contributions','Contributions','contributions'],['more','More','more']]:[];
+  const moreOn=['audit','roles','mine','more'].includes(active);
+  return `<div class="${off?'has-tabs':''}"><header class="top"><div class="logo">CP</div><span class="brand">Check Point Welfare</span><span class="who">${esc(title(MEROW.full_name))} · ${esc(roleName(MEROW.roles))}</span><button id="pinbtn">Change PIN</button><button id="logout">Log out</button></header>
+  <div class="wrap">${off?`<nav class="side" aria-label="Main">${tabs.map(([h,t,i])=>`<a href="#${h}" class="${h===active?'on':''}">${ico(i)}${t}</a>`).join('')}</nav>`:''}<main>${body}</main></div>
+  ${off?`<nav class="tabbar" aria-label="Main">${bottom.map(([h,t,i])=>h==='record'?`<a href="#record" class="${active==='record'?'on':''}"><span class="plus">${ico('record',24)}</span>${t}</a>`:`<a href="#${h}" class="${(h===active||(h==='more'&&moreOn))?'on':''}">${ico(i,22)}${t}</a>`).join('')}</nav>`:''}</div>`;
+}
+function viewMore(){
+  const items=[['audit','Audit log']].concat(isAdmin()?[['roles','Officials & settings']]:[]).concat(isMember(MEROW)?[['mine','My record and card']]:[]);
+  return shell('more',`<h1>More</h1><div class="card morelist">${items.map(([h,t])=>`<a href="#${h}">${t}<span aria-hidden="true">›</span></a>`).join('')}</div><div class="tools section"><button class="ghost" id="pinbtn2">Change PIN</button><button class="ghost" id="logout2">Log out</button></div>`);
+}
+function memberCard(m){
+  const on=cardActive(m);
+  return `<div><div class="mcard ${on?'':'off'}" role="img" aria-label="Membership card for ${esc(title(m.full_name))}, ${on?'active':'inactive'}">
+  <div class="mt"><div style="display:flex;gap:10px;align-items:center"><div class="logo" style="width:32px;height:32px;font-size:13px">CP</div><div><div style="font-weight:600;font-size:14px">Check Point Welfare</div><div class="lbl">Membership card</div></div></div><span class="st">${on?'ACTIVE':'INACTIVE'}</span></div>
+  <div><div class="lbl">Member</div><div class="nm">${esc(title(m.full_name))}</div></div>
+  <div class="mb"><div><div class="lbl">Card no.</div><div class="no">${esc(cardNo(m))}</div></div><div style="text-align:right"><div class="lbl">Contributions</div><div class="no">${m.n_paid}/${m.n_due}</div></div></div></div>
+  ${on?`<div class="cardok">Your card is active. Thank you for keeping up with every contribution.</div>`:`<div class="cardwarn"><b>Inactive.</b> Clear your balance of ${fmt(Math.max(0,m.balance))} to activate the card.</div>`}</div>`;
+}
+function payBox(){
+  const n=(CACHE.settings||{}).pay_number,nm=(CACHE.settings||{}).pay_name;
+  return `<div class="paybox"><b>How to pay</b><br>${n?`Send by M-Pesa to <b>${esc(n)}</b>${nm?' ('+esc(nm)+')':''}. `:'Send your contribution by M-Pesa as agreed by the group. '}The treasurer records it with the M-Pesa code and it shows here once recorded.</div>`;
 }
 async function memberRecord(m,official){
   const [ev,pays]=await Promise.all([
     q(sb.from('member_event_status').select('*').eq('member_id',m.id).order('event_id',{ascending:false})),
     q(sb.from('payments').select('*,allocations(event_id,amount)').eq('member_id',m.id).order('recorded_at',{ascending:false}))]);
   const evT={};ev.forEach(e=>evT[e.event_id]=e.title);
-  const bal=+m.balance,owe=bal>0;
+  const bal=+m.balance,owe=bal>0,mem=isMember(m);
   const canPin=official&&(()=>{const r=m.roles||[];if(r.includes('superadmin'))return m.id===MEROW.id;if(r.includes('admin'))return isSuper();if(r.includes('treasurer')||r.includes('secretary'))return isAdmin();return true})();
-  return `<div class="hero"><div><p class="note" style="margin:0">${official?'Register no. '+esc(m.reg_no)+' · '+(m.phone?esc(local(m.phone)):'no phone yet')+((m.aliases||[]).length?' · also known as '+esc(m.aliases.join(', ')):'')+(m.roles.length?' · '+esc(roleName(m.roles)):''):'My record'}</p><h1>${esc(title(m.full_name))}</h1>
-  <div class="big ${owe?'owe':'ok'}">${owe?fmt(bal):'Fully paid'}</div><p style="margin:.3em 0 0">${owe?'still to pay':bal<0?'with '+fmt(-bal)+' credit for the next contribution':'Thank you. Nothing is owed.'}</p></div>
-  <div><div class="grid"><div class="fig"><div class="n">${fmt(m.expected)}</div><div class="l">Expected so far</div></div><div class="fig good"><div class="n">${fmt(m.paid)}</div><div class="l">Paid</div></div></div>
-  <p style="margin:18px 0 6px;font-size:14px">${m.n_paid} of ${m.n_due} contributions paid in full</p><div class="bar"><i style="width:${m.n_due?m.n_paid/m.n_due*100:0}%"></i></div></div></div>
-  ${official?`<div class="tools"><button data-recfor="${m.id}">Record payment</button>${canPin?`<button class="ghost" data-pin="${m.id}">${m.has_login?'Reset PIN':'Create login'}</button>`:''}<button class="ghost" data-edit="${m.id}">Edit details</button></div>`:''}
-  <div class="section"><h2>Contributions</h2><div class="scroll"><table class="stack"><thead><tr><th>Member supported</th><th class="num">Due</th><th class="num">Paid</th><th>Status</th>${official?'<th></th>':''}</tr></thead><tbody>
-  ${ev.map(e=>`<tr><td>${esc(title(e.title))}${e.event_status==='open'?' <span class="note">(open)</span>':''}</td><td class="num">${fmt(e.waived?0:e.amount_due)}</td><td class="num">${fmt(e.paid)}</td><td>${status(e.paid,e.amount_due,e.waived)}</td>${official?`<td><button class="ghost small" data-waive="${m.id}:${e.event_id}:${e.waived?0:1}">${e.waived?'Remove waiver':'Waive'}</button></td>`:''}</tr>`).join('')}</tbody></table></div></div>
-  <div class="section"><h2>Payments</h2><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th class="num">Amount</th><th>Method</th><th>Paid towards</th><th>Status</th>${official?'<th></th>':''}</tr></thead><tbody>
+  const cells=ev.slice().reverse().map(e=>`<i class="${e.waived?'w':+e.paid>=+e.amount_due?'':'no'}" title="${esc(title(e.title))}"></i>`).join('');
+  const head=official?`<p class="note" style="margin:0 0 4px">${m.reg_no?'Register no. '+esc(m.reg_no)+' · ':''}${m.phone?esc(local(m.phone)):'no phone yet'}${(m.aliases||[]).length?' · also known as '+esc(m.aliases.join(', ')):''}${m.roles.length?' · '+esc(roleName(m.roles)):''}${mem?'':' · official only, not a welfare member'}</p><h1>${esc(title(m.full_name))}</h1>`:`<div class="hello"><div><div class="sub">${greet()}</div><h1 style="margin:0">Hi, ${esc(title(m.full_name.split(' ')[0]))}</h1></div></div>`;
+  const tools=official?`<div class="tools" style="margin:4px 0 16px"><button data-recfor="${m.id}">Record payment</button>${canPin?`<button class="ghost" data-pin="${m.id}">${m.has_login?'Reset PIN':'Create login'}</button>`:''}<button class="ghost" data-edit="${m.id}">Edit details</button>${isAdmin()&&!(m.roles||[]).includes('superadmin')?`<button class="ghost" data-setmem="${m.id}:${mem?0:1}">${mem?'Mark as official only':'Mark as welfare member'}</button>`:''}${!official||!mem||!m.phone?'':`<button class="ghost" data-remindbal="${m.id}">${owe?'Remind on WhatsApp':'Send card status'}</button>`}</div>`:'';
+  if(!mem)return head+tools+`<div class="card">This person is an official only. They are not a welfare member, so they owe no contributions and have no membership card.</div>`;
+  let group='';
+  if(!official){try{const g=await rpc('group_totals');if(g&&g.members)group=`<div class="card"><h3>The group</h3><p class="note" style="margin:0 0 10px">Totals only. No one else's name or balance is shown.</p><div style="display:flex;justify-content:space-between;font-size:14px"><span>Collected so far</span><b>${g.expected>0?Math.round(g.collected/g.expected*100):0}%</b></div><div class="bar" style="margin:6px 0 10px"><i style="width:${g.expected>0?g.collected/g.expected*100:0}%"></i></div><div style="font-size:14px">${g.fully_paid} of ${g.members} members are fully paid</div></div>`}catch(x){}}
+  return head+tools+`<div class="two">
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div class="note">${official?'Balance':'Your balance'}</div><div class="big ${owe?'owe':'ok'}">${owe?fmt(bal):'Fully paid'}</div><div class="note">${owe?(m.n_due-m.n_paid)+' contribution'+(m.n_due-m.n_paid===1?'':'s')+' not yet paid':bal<0?fmt(-bal)+' credit for the next contribution':'Nothing is owed. Thank you.'}</div></div><span class="pill ${owe?'owe':'paid'}">${owe?'Owing':'Fully paid'}</span></div>
+  <div style="display:flex;justify-content:space-between;font-size:14px;margin-top:16px"><b>${m.n_paid} of ${m.n_due} paid</b><span class="note">${fmt(m.paid)} of ${fmt(m.expected)}</span></div><div class="cells" aria-hidden="true">${cells}</div>
+  ${official?'':`<div style="margin-top:16px">${payBox()}</div>`}</div>
+  <div>${memberCard(m)}${group?'<div class="section">'+group+'</div>':''}</div></div>
+  <div class="section card"><h2>Contributions</h2>${ev.map(e=>{const pd=+e.paid>=+e.amount_due;return`<div class="evrow"><span class="dot ${e.waived?'w':pd?'':'no'}"></span><div class="nm"><div>${esc(title(e.title))}${e.event_status==='open'?' <span class="note">(open)</span>':''}</div><div>${fmt(e.waived?0:e.amount_due)} due · ${fmt(e.paid)} paid</div></div>${status(e.paid,e.amount_due,e.waived)}${official?`<button class="ghost small" data-waive="${m.id}:${e.event_id}:${e.waived?0:1}">${e.waived?'Remove waiver':'Waive'}</button>`:''}</div>`}).join('')}</div>
+  <div class="section card"><h2>Payments</h2><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th class="num">Amount</th><th>Method</th><th>Paid towards</th><th>Status</th>${official?'<th></th>':''}</tr></thead><tbody>
   ${pays.length?pays.map(p=>`<tr><td>${p.paid_on?niceD(p.paid_on):'Paper register'}</td><td class="num">${fmt(p.amount)}</td><td>${esc(p.method)}${p.mpesa_code?' · '+esc(p.mpesa_code):''}</td><td>${p.allocations.map(a=>esc(title(evT[a.event_id]||''))+(p.allocations.length>1||+a.amount!==+p.amount?' ('+fmt(a.amount)+')':'')).join(', ')||'Credit'}</td><td>${p.reversed?'<span class="pill rev">Reversed</span> <span class="note">'+esc(p.reversal_reason)+'</span>':'<span class="pill paid">Recorded</span>'}</td>${official?`<td>${p.reversed?'':`<button class="danger small" data-rev="${p.id}" data-revtxt="${esc(title(m.full_name)+': '+fmt(p.amount)+(p.mpesa_code?' ('+p.mpesa_code+')':''))}">Reverse</button>`}</td>`:''}</tr>`).join(''):`<tr><td colspan="6">No payments yet.</td></tr>`}</tbody></table></div></div>`;
 }
-async function viewMine(){
-  const how=`<div class="section card"><h3>How to pay</h3><p style="margin:0">Send your contribution by M-Pesa as agreed by the group. The treasurer records it with the M-Pesa code, and it shows here once recorded.</p></div>`;
-  return shell('mine',await memberRecord(MEROW,false)+how);
-}
+async function viewMine(){return shell('mine',await memberRecord(MEROW,false))}
+const BUCKETS=[['Fully paid',0,0,'#0E6B63'],['Owe 1 to 2',1,2,'#6CC3B8'],['Owe 3 to 5',3,5,'#F0A35E'],['Owe 6 or more',6,1e9,'#A4561A']];
+const missed=m=>Math.max(0,(+m.n_due)-(+m.n_paid));
 async function viewDashboard(){
   await loadAll();
-  const ms=CACHE.members,ev=CACHE.events;let collected=0,outstanding=0,full=0,credit=0;
-  ms.forEach(m=>{collected+=+m.paid;if(+m.balance>0)outstanding+=+m.balance;else full++;if(+m.balance<0)credit-=+m.balance});
-  const o=ev.filter(e=>e.status==='open').pop();
-  const recent=await q(sb.from('audit_log').select('*').order('id',{ascending:false}).limit(8));
-  return shell('dashboard',`<h1>${full} of ${ms.length} members are fully paid</h1>
-  <div class="grid" style="margin:24px 0 40px"><div class="fig good"><div class="n">${fmt(collected)}</div><div class="l">Collected, all contributions</div></div><div class="fig alert"><div class="n">${fmt(outstanding)}</div><div class="l">Still owed by ${ms.length-full} members</div></div>
-  ${o?`<div class="fig"><div class="n">${o.target>0?Math.round(o.collected/o.target*100):0}%</div><div class="l">Open: ${esc(title(o.title))}, ${o.n_paid} of ${o.n_members} paid</div></div>`:''}<div class="fig"><div class="n">${fmt(credit)}</div><div class="l">Members' credit (overpaid)</div></div></div>
-  <div class="two"><div><h2>Collection per contribution</h2><p class="note">Share of the expected amount collected, oldest at the top.</p><div class="rows">${ev.map(x=>`<div class="row"><span class="t">${esc(title(x.title))}</span><div class="bar"><i style="width:${x.target>0?x.collected/x.target*100:0}%"></i></div><span class="note">${x.target>0?Math.round(x.collected/x.target*100):0}%</span></div>`).join('')}</div></div>
-  <div><h2>Recent activity</h2><div class="scroll"><table><tbody>${recent.map(a=>`<tr><td><b>${esc(a.action)}</b><br><span class="note">${esc(niceT(a.at))} · ${esc(a.actor_name)}</span><br>${esc(a.detail)}</td></tr>`).join('')}</tbody></table></div><p><a href="#audit">Full audit log</a></p></div></div>`);
+  const ms=MEMBERS(),ev=CACHE.events;let collected=0,expected=0,outstanding=0,full=0,credit=0,logins=0;
+  ms.forEach(m=>{collected+=Math.min(+m.paid,+m.expected);expected+=+m.expected;if(+m.balance>0)outstanding+=+m.balance;if(cardActive(m))full++;if(+m.balance<0)credit-=+m.balance;if(m.has_login)logins++});
+  const pct=expected>0?Math.round(collected/expected*100):0;
+  const [monthly,recent]=await Promise.all([q(sb.from('payments_by_month').select('*').order('month')),q(sb.from('audit_log').select('*').order('id',{ascending:false}).limit(8))]);
+  const now=new Date(),keys=[];for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);keys.push(d.getFullYear()+'-'+pad(d.getMonth()+1))}
+  const M={};monthly.forEach(r=>M[r.month]=r);const vals=keys.map(k=>+(M[k]||{}).total||0),max=Math.max(1,...vals);
+  const thisM=vals[11],lastM=vals[10],chg=lastM>0?Math.round((thisM-lastM)/lastM*100):null;
+  const bk=BUCKETS.map(([l,a,b,c])=>({l,c,n:a===0?full:ms.filter(m=>{if(cardActive(m))return false;const x=Math.max(1,missed(m));return x>=a&&x<=b}).length}));
+  const top=ms.filter(m=>+m.balance>0).sort((a,b)=>b.balance-a.balance).slice(0,6);
+  const evs=ev.slice().reverse().slice(0,8);
+  const short=k=>new Date(+k.slice(0,4),+k.slice(5)-1,1).toLocaleDateString('en-GB',{month:'short'});
+  return shell('dashboard',`<div class="hello"><div><div class="sub">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</div><h1 style="margin:0">${greet()}, ${esc(title(MEROW.full_name.split(' ')[0]))}<span class="rolechip">${esc(roleName(MEROW.roles))}</span></h1></div>
+  <div class="tools"><button class="ghost" id="csv">Export CSV</button><button class="ghost" id="newev">Start contribution</button><button id="gorec">+ Record payment</button></div></div>
+  <div class="two" style="margin-bottom:16px"><div class="card ringcard">${ring(pct,'collected')}<div><div class="note">Total collected</div><div class="big" style="font-size:clamp(26px,3.4vw,34px)">${kfmt(collected)}</div><div class="note">of ${kfmt(expected)} expected</div><div style="font-size:14px;font-weight:600;color:var(--teal);margin-top:4px">${thisM?'+ '+fmt(thisM)+' this month':'No payments recorded this month yet'}</div></div></div>
+  <div class="grid kpis"><div class="fig"><div class="l">Active cards</div><div class="n">${full}</div><div class="s">${ms.length?Math.round(full/ms.length*100):0}% of ${ms.length} members</div></div>
+  <div class="fig alert"><div class="l">Still owing</div><div class="n">${ms.length-full}</div><div class="s warn">${fmt(outstanding)} due</div></div>
+  <div class="fig"><div class="l">Paid this month</div><div class="n">${(M[keys[11]]||{}).payers||0}</div><div class="s ${chg!==null&&chg<0?'warn':''}">${chg===null?'members':chg>=0?'up '+chg+'% on last month':'down '+(-chg)+'% on last month'}</div></div>
+  <div class="fig"><div class="l">Using the app</div><div class="n">${logins}</div><div class="s mute">members with a login</div></div></div></div>
+  <div class="two"><div class="card"><div class="bar-head"><h3>Collections by month</h3><span class="note">last 12 months</span></div>
+  ${vals.some(v=>v)?`<div class="chart">${vals.map((v,i)=>`<div class="c"><span>${v?(v>=1000?Math.round(v/100)/10+'K':v):''}</span><b class="${i===11?'cur':''}" style="height:${Math.max(v?4:0,Math.round(v/max*140))}px"></b></div>`).join('')}</div><div class="chartx">${keys.map(k=>`<span>${short(k)}</span>`).join('')}</div>`:`<p class="note">The paper register has no payment dates, so this chart fills up as the treasurer records new payments in the app.</p>`}</div>
+  <div class="card"><h3>Where members stand</h3><div class="stackbar">${bk.filter(b=>b.n).map(b=>`<div style="flex:${b.n};background:${b.c}"></div>`).join('')}</div><div class="legend">${bk.map(b=>`<div><i style="background:${b.c}"></i>${b.l}<b>${b.n}</b></div>`).join('')}</div><p class="note" style="margin:12px 0 0">Owe means contributions not yet paid in full.</p></div></div>
+  <div class="two section"><div class="card"><div class="bar-head"><h3>Contributions collected</h3><a href="#contributions">See all ${ev.length}</a></div><div class="rows">${evs.map(x=>{const p=x.target>0?Math.round(x.collected/x.target*100):0;return`<div class="row"><span class="t">${esc(title(x.title))}${x.status==='open'?' <span class="note">(open)</span>':''}</span><div class="bar"><i class="${p<70?'low':''}" style="width:${p}%"></i></div><span class="p">${p}%</span></div>`}).join('')}</div></div>
+  <div class="card"><div class="bar-head"><h3>Largest balances</h3><a href="#members" data-mf="owe">All owing</a></div>${top.map(m=>`<div class="person"><div class="av">${esc(initials(title(m.full_name)))}</div><div class="nm"><div><a href="#member-${m.id}" style="color:inherit;text-decoration:none">${esc(title(m.full_name))}</a></div><div>${missed(m)} contribution${missed(m)===1?'':'s'} unpaid${m.last_paid?' · last paid '+esc(niceD(m.last_paid)):''}</div></div><b style="color:var(--amber);white-space:nowrap">${fmt(m.balance)}</b>${m.phone?`<button class="ghost small" data-remindbal="${m.id}">Remind</button>`:''}</div>`).join('')||'<p class="note">Nobody owes anything.</p>'}</div></div>
+  <div class="section card"><div class="bar-head"><h3>Recent activity</h3><a href="#audit">Full audit log</a></div><div class="scroll"><table><tbody>${recent.map(a=>`<tr><td><b>${esc(a.action)}</b> <span class="note">· ${esc(niceT(a.at))} · ${esc(a.actor_name)}</span><br><span style="font-size:14px">${esc(a.detail)}</span></td></tr>`).join('')}</tbody></table></div></div>
+  ${credit?`<p class="note">Members' credit (overpaid): ${fmt(credit)}</p>`:''}`);
 }
 let mf='all',mq='';
 async function viewMembers(){
   await loadAll();
-  let list=CACHE.members;
+  const offOnly=(CACHE.members||[]).filter(m=>!isMember(m));
+  let list=mf==='officials'?offOnly:MEMBERS();
   if(mq){const s=new Set(search(mq,999));list=list.filter(m=>s.has(m))}
-  if(mf==='owe')list=list.filter(m=>+m.balance>0);if(mf==='full')list=list.filter(m=>+m.balance<=0);if(mf==='nologin')list=list.filter(m=>!m.has_login);
-  return shell('members',`<div class="bar-head"><h1 style="margin:0">Members</h1><div class="tools"><button class="ghost" id="addm">Add member</button><button class="ghost" id="csv">Copy register as CSV</button></div></div>
+  if(mf==='owe')list=list.filter(m=>!cardActive(m));if(mf==='full')list=list.filter(m=>cardActive(m));if(mf==='nologin')list=list.filter(m=>!m.has_login);
+  return shell('members',`<div class="bar-head"><h1 style="margin:0">Members</h1><div class="tools"><button class="ghost" id="addm">Add member</button><button class="ghost" id="csv">Export CSV</button></div></div>
   <div class="tools" style="margin-bottom:16px"><input id="mq" placeholder="Search name, nickname or phone" value="${esc(mq)}" style="max-width:340px">
-  ${[['all','All'],['owe','Owing'],['full','Fully paid'],['nologin','No login yet']].map(([k,t])=>`<button class="chip ${mf===k?'on':''}" data-mf="${k}">${t}</button>`).join('')}<span class="note">${list.length} shown</span></div>
-  <div class="scroll"><table class="stack"><thead><tr><th>No.</th><th>Name</th><th>Phone</th><th class="num">Paid</th><th class="num">Balance</th><th>Status</th></tr></thead><tbody>
-  ${list.map(m=>`<tr class="click" data-open="${m.id}" tabindex="0"><td>${esc(m.reg_no)}</td><td>${esc(title(m.full_name))}${(m.aliases||[]).length?' <span class="note">('+esc(m.aliases.join(', '))+')</span>':''}${m.roles.length?' <span class="pill part">'+esc(roleName(m.roles))+'</span>':''}</td><td>${m.phone?esc(local(m.phone)):'<span class="note">none</span>'}</td><td class="num">${fmt(m.paid)}</td><td class="num">${fmt(m.balance)}</td><td>${+m.balance>0?'<span class="pill owe">Owing</span>':'<span class="pill paid">Fully paid</span>'}</td></tr>`).join('')}</tbody></table></div>`);
+  ${[['all','All'],['owe','Owing'],['full','Fully paid'],['nologin','No login yet']].concat(offOnly.length?[['officials','Officials only']]:[]).map(([k,t])=>`<button class="chip ${mf===k?'on':''}" data-mf="${k}">${t}</button>`).join('')}<span class="note">${list.length} shown</span></div>
+  <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>No.</th><th>Name</th><th>Phone</th><th class="num">Paid</th><th class="num">Balance</th><th>Card</th></tr></thead><tbody>
+  ${list.map(m=>`<tr class="click" data-open="${m.id}" tabindex="0"><td>${esc(m.reg_no||'')}</td><td>${esc(title(m.full_name))}${(m.aliases||[]).length?' <span class="note">('+esc(m.aliases.join(', '))+')</span>':''}${m.roles.length?' <span class="pill part">'+esc(roleName(m.roles))+'</span>':''}</td><td>${m.phone?esc(local(m.phone)):'<span class="note">none</span>'}</td><td class="num">${fmt(m.paid)}</td><td class="num">${fmt(m.balance)}</td><td>${!isMember(m)?'<span class="note">Official only</span>':cardActive(m)?'<span class="pill paid">Active</span>':'<span class="pill owe">Inactive</span>'}</td></tr>`).join('')}</tbody></table></div></div>`);
 }
 async function viewMember(id){await loadAll();const m=memById(id);if(!m)return viewMembers();return shell('members',`<p><a href="#members">All members</a></p>`+await memberRecord(m,true))}
 let recFor=null;
@@ -241,10 +368,12 @@ async function viewRoles(){
   await loadAll(true);
   const off=CACHE.members.filter(m=>m.roles.length);
   const canRemove=(m,r)=>r!=='superadmin'&&m.id!==MEROW.id&&(r==='admin'?isSuper():isAdmin());
-  return shell('roles',`<h1>Officials</h1><p>${isSuper()?'As super admin you can make anyone an admin, treasurer or secretary.':'Admins name treasurers and secretaries. Only the super admin can add or remove admins.'} Officials see every member's record and record payments.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Phone</th><th>Roles</th><th>Login</th></tr></thead><tbody>${off.map(m=>`<tr><td>${esc(title(m.full_name))}</td><td>${esc(local(m.phone))}</td><td>${m.roles.map(r=>`<span class="pill part">${esc(RN[r])}</span>${canRemove(m,r)?` <button class="danger small" data-unrole="${m.id}:${r}">Remove</button>`:''}`).join(' ')}</td><td>${m.has_login?(m.must_change_pin?'Starting PIN sent':'Active'):'<span class="note">No login yet</span>'}</td></tr>`).join('')}</tbody></table></div>
+  const S=CACHE.settings||{};
+  return shell('roles',`<h1>Officials and settings</h1><p>${isSuper()?'As super admin you can make anyone an admin, treasurer or secretary.':'Admins name treasurers and secretaries. Only the super admin can add or remove admins.'} Officials see every member's record and record payments.</p>
+  <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Phone</th><th>Roles</th><th>Login</th></tr></thead><tbody>${off.map(m=>`<tr><td>${esc(title(m.full_name))}</td><td>${esc(local(m.phone))}</td><td>${m.roles.map(r=>`<span class="pill part">${esc(RN[r])}</span>${canRemove(m,r)?` <button class="danger small" data-unrole="${m.id}:${r}">Remove</button>`:''}`).join(' ')}</td><td>${m.has_login?(m.must_change_pin?'Starting PIN sent':'Active'):'<span class="note">No login yet</span>'}</td></tr>`).join('')}</tbody></table></div></div>
   <div class="card section" style="max-width:560px"><h3>Add an official</h3><p class="note">Pick a member from the register. Add their phone number first if they have none, then give them a login from their page.</p><label for="roq">Member</label><input id="roq" placeholder="Type a name"><div id="rores"></div>
-  <label for="rorole">Role</label><select id="rorole"><option value="treasurer">Treasurer</option><option value="secretary">Secretary</option>${isSuper()?'<option value="admin">Admin</option>':''}</select><div class="err" id="roerr"></div><button id="roadd" style="margin-top:8px">Give role</button></div>`);
+  <label for="rorole">Role</label><select id="rorole"><option value="treasurer">Treasurer</option><option value="secretary">Secretary</option>${isSuper()?'<option value="admin">Admin</option>':''}</select><div class="err" id="roerr"></div><button id="roadd" style="margin-top:8px">Give role</button></div>
+  <div class="card section" style="max-width:560px"><h3>How members pay</h3><p class="note">Shown to every member on their record, under How to pay.</p><label for="spn">M-Pesa number or Paybill</label><input id="spn" value="${esc(S.pay_number||'')}" placeholder="For example 0712 345 678"><label for="spm">Name it is registered to</label><input id="spm" value="${esc(S.pay_name||'')}" placeholder="For example the treasurer's name"><div class="err" id="sperr"></div><button id="spsave" style="margin-top:8px">Save payment details</button></div>`);
 }
 function pinForm(first){return`<div class="card" style="max-width:460px"><h2>${first?'Choose your own PIN':'Change PIN'}</h2>${first?'<p>You logged in with a starting PIN. Choose a PIN of 4 to 6 digits that only you know.</p>':''}<form id="pf"><label for="p0">${first?'Starting PIN':'Current PIN'}</label><input id="p0" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password"><label for="p1">New PIN</label><input id="p1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"><label for="p2">Repeat new PIN</label><input id="p2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"><div class="err" id="perr"></div><button type="submit" style="margin-top:8px">Save PIN</button>${first?'':' <button type="button" class="ghost" data-x>Cancel</button>'}</form></div>`}
 
@@ -254,9 +383,10 @@ async function render(){
   const app=document.getElementById('app');const my=++busy;
   try{
     if(!ME){app.innerHTML=viewLogin();return}
-    if(MEROW.must_change_pin){app.innerHTML=`<header><span class="brand">Check Point Welfare</span><button class="small" id="logout">Log out</button></header><main>${pinForm(true)}</main>`;return}
+    if(MEROW.must_change_pin){app.innerHTML=`<header class="top"><div class="logo">CP</div><span class="brand">Check Point Welfare</span><button id="logout">Log out</button></header><main>${pinForm(true)}</main>`;return}
     const h=location.hash.slice(1);let v;
-    if(!isOfficial()||h==='mine')v=await viewMine();
+    if(!isOfficial()||(h==='mine'&&isMember(MEROW)))v=await viewMine();
+    else if(h==='more')v=viewMore();
     else if(h.startsWith('member-'))v=await viewMember(+h.slice(7));
     else if(h==='members')v=await viewMembers();
     else if(h==='record')v=await viewRecord();
@@ -265,7 +395,7 @@ async function render(){
     else if(h==='roles'&&isAdmin())v=await viewRoles();
     else v=await viewDashboard();
     if(my===busy)app.innerHTML=v;
-  }catch(e){if(my===busy)app.innerHTML=(ME&&MEROW?shell('',''):viewLogin()).replace('<main>','<main><p class="err">'+esc(errText(e))+'</p>')}
+  }catch(e){if(my===busy)app.innerHTML=(ME&&MEROW?shell('',''):viewLogin()).replace('<main>','<main><p class="err">'+esc(errText(e))+'</p>').replace('<form id="lf"','<p class="err" style="padding:0 24px">'+esc(errText(e))+'</p><form id="lf"')}
 }
 async function refresh(){await loadMe();if(isOfficial())await loadAll(true);await render()}
 function waModal(m,msg,head){
@@ -302,14 +432,20 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeModal();if(ev
 document.addEventListener('click',async ev=>{
   const t=ev.target.closest('button,tr.click,a');if(!t)return;const d=t.dataset;
   try{
-  if(t.id==='logout'){await sb.auth.signOut();ME=null;MEROW=null;CACHE={};location.hash='';render();return}
-  if(t.id==='pinbtn'){modal(pinForm(false));return}
+  if(t.id==='logout'||t.id==='logout2'){await sb.auth.signOut();ME=null;MEROW=null;CACHE={};location.hash='';render();return}
+  if(t.id==='pinbtn'||t.id==='pinbtn2'){modal(pinForm(false));return}
   if(d.x!==undefined){closeModal();return}
   if(d.open){location.hash='member-'+d.open;return}
   if(d.mf){mf=d.mf;render();return}
   if(d.pick){recFor=+d.pick;render();return}
   if(t.id==='rclear'){recFor=null;render();return}
   if(d.recfor){recFor=+d.recfor;location.hash='record';return}
+  if(t.id==='gorec'){recFor=null;location.hash='record';return}
+  if(d.setmem){const [id,on]=d.setmem.split(':').map(Number);await rpc('set_is_member',{p_member:id,p_on:!!on});await loadAll(true);toast(on?'Marked as a welfare member':'Marked as official only');render();return}
+  if(d.remindbal){const m=memById(+d.remindbal);const owe=+m.balance>0;
+    waModal(m,owe?`Hello ${title(m.full_name.split(' ')[0])}, a reminder from Check Point Welfare: you have ${missed(m)} unpaid contribution${missed(m)===1?'':'s'} with a balance of ${fmt(m.balance)}. Your membership card stays inactive until the balance is cleared. Check your record at ${C.APP_LINK||'the Check Point Welfare link'}. Thank you.`:`Hello ${title(m.full_name.split(' ')[0])}, thank you from Check Point Welfare. You are fully paid and your membership card is active. See it at ${C.APP_LINK||'the Check Point Welfare link'}.`,owe?'Payment reminder':'Card status');
+    sb.rpc('log_event',{p_action:'Reminder',p_detail:m.full_name+': balance reminder'});return}
+  if(t.id==='spsave'){await withBtn(t,async()=>{try{await rpc('set_setting',{p_key:'pay_number',p_value:document.getElementById('spn').value});await rpc('set_setting',{p_key:'pay_name',p_value:document.getElementById('spm').value});CACHE.settings.pay_number=document.getElementById('spn').value.trim();CACHE.settings.pay_name=document.getElementById('spm').value.trim();toast('Payment details saved')}catch(x){document.getElementById('sperr').textContent=errText(x)}});return}
   if(d.ev){openEv=+d.ev;render();return}
   if(t.id==='evback'){ev.preventDefault();openEv=null;render();return}
   if(t.closest('nav')&&t.getAttribute('href')==='#contributions'){openEv=null}
@@ -337,7 +473,7 @@ document.addEventListener('click',async ev=>{
     try{const nid=await rpc('save_member',{p_id:id,p_name:document.getElementById('emn').value,p_phone:document.getElementById('emp').value,p_aliases:document.getElementById('ema').value.split(',').map(s=>s.trim()).filter(Boolean),p_status:id?document.getElementById('ems').value:'active'});
       closeModal();await loadAll(true);toast('Saved');if(!id)location.hash='member-'+nid;else render()}catch(x){document.getElementById('emerr').textContent=errText(x)}return}
   if(t.id==='csv'){await loadAll(true);const ev=CACHE.events;const st=[];for(let i=0;;i+=1000){const part=await q(sb.from('member_event_status').select('member_id,event_id,paid').order('member_id').order('event_id').range(i,i+999));st.push(...part);if(part.length<1000)break}const P={};st.forEach(s=>P[s.member_id+':'+s.event_id]=s.paid);
-    const rows=[['No','Name','Phone',...ev.map(e=>title(e.title)),'Total','Balance']].concat(CACHE.members.map(m=>[m.reg_no,m.full_name,local(m.phone),...ev.map(e=>+P[m.id+':'+e.id]||''),m.paid,m.balance]));
+    const rows=[['No','Name','Phone',...ev.map(e=>title(e.title)),'Total','Balance']].concat(MEMBERS().map(m=>[m.reg_no,m.full_name,local(m.phone),...ev.map(e=>+P[m.id+':'+e.id]||''),m.paid,m.balance]));
     CACHE.csv=rows.map(r=>r.map(c=>/[",\n]/.test(String(c))?'"'+String(c).replace(/"/g,'""')+'"':c).join(',')).join('\n');modal(`<h3>Register ready</h3><p>${rows.length-1} members, one column per contribution. Tap Copy, then paste into Excel or Google Sheets.</p><div class="tools"><button id="docsv">Copy</button><button class="ghost" data-x>Close</button></div>`);return}
   if(t.id==='docsv'){navigator.clipboard.writeText(CACHE.csv).then(()=>{closeModal();toast('Register copied. Paste it into Excel or Google Sheets.')},()=>toast('Copy was blocked by the browser'));return}
   if(t.id==='newev'){modal(`<h3>Start a new contribution</h3><label for="neq">Member being supported</label><input id="neq" placeholder="Type a name"><div id="neres"></div><input type="hidden" id="neben"><label for="netitle">Title</label><input id="netitle" placeholder="Usually the member's name"><label for="neamt">Amount per member (KES)</label><input id="neamt" type="number" value="500" min="1"><label for="nedue">Due date</label><input id="nedue" type="date" value="${addDays(today(),30)}"><label class="check"><input type="checkbox" id="newaive"> The supported member does not pay towards their own contribution</label><div class="err" id="neerr"></div><div class="tools" style="margin-top:10px"><button id="nesave">Start contribution</button><button class="ghost" data-x>Cancel</button></div>`);return}
@@ -352,7 +488,7 @@ document.addEventListener('click',async ev=>{
 document.getElementById('modal').addEventListener('click',ev=>{if(ev.target.id==='modal')closeModal()});
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 sb.auth.onAuthStateChange((evt)=>{if(evt==='SIGNED_OUT'){ME=null;MEROW=null;CACHE={};render()}});
-if(!C.SUPABASE_URL||/YOUR-PROJECT/.test(C.SUPABASE_URL)){document.getElementById('app').innerHTML='<header><span class="brand">Check Point Welfare</span></header><main><h1>Almost ready</h1><p>Fill in config.js with the Supabase project URL and anon key.</p></main>'}
+if(!C.SUPABASE_URL||/YOUR-PROJECT/.test(C.SUPABASE_URL)){document.getElementById('app').innerHTML='<header class="top"><div class="logo">CP</div><span class="brand">Check Point Welfare</span></header><main><h1>Almost ready</h1><p>Fill in config.js with the Supabase project URL and anon key.</p></main>'}
 else refresh();
 }
 </script>
